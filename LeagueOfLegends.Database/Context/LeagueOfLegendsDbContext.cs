@@ -51,6 +51,10 @@ public partial class LeagueOfLegendsDbContext : DbContext
 
     public virtual DbSet<GamePost> GamePosts { get; set; } = null!;
 
+    public virtual DbSet<Scrim> Scrims { get; set; } = null!;
+
+    public virtual DbSet<ScrimRequest> ScrimRequests { get; set; } = null!;
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.AddOutbox();
@@ -157,6 +161,7 @@ public partial class LeagueOfLegendsDbContext : DbContext
         ConfigurePlayerMedia(modelBuilder);
         ConfigureLfgAds(modelBuilder);
         ConfigureTeams(modelBuilder);
+        ConfigureScrims(modelBuilder);
     }
 
     private static void ConfigurePlayerMedia(ModelBuilder modelBuilder)
@@ -418,6 +423,58 @@ public partial class LeagueOfLegendsDbContext : DbContext
             entity.HasOne(e => e.IdModeratorNavigation)
                 .WithMany()
                 .HasForeignKey(e => e.IdModerator)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+    }
+
+    private static void ConfigureScrims(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Scrim>(entity =>
+        {
+            entity.ToTable("Scrims");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.PublicId).HasDefaultValueSql("NEWSEQUENTIALID()");
+            entity.Property(e => e.CreationDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.ModificationDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.DateHourBegin).HasColumnType("datetime");
+            entity.Property(e => e.DateHourEnd).HasColumnType("datetime");
+            entity.Property(e => e.Format).HasMaxLength(10).IsRequired();
+            entity.HasIndex(e => e.PublicId).IsUnique();
+            entity.HasIndex(e => e.DateHourBegin);
+            entity.HasOne(e => e.IdTeamNavigation)
+                .WithMany()
+                .HasForeignKey(e => e.IdTeam)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.IdOpponentNavigation)
+                .WithMany()
+                .HasForeignKey(e => e.IdOpponent)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<ScrimRequest>(entity =>
+        {
+            entity.ToTable("ScrimRequests");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.PublicId).HasDefaultValueSql("NEWSEQUENTIALID()");
+            entity.Property(e => e.CreationDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.ModificationDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.HasIndex(e => e.PublicId).IsUnique();
+            entity.HasIndex(e => new { e.IdScrim, e.IdTeam }).IsUnique();
+            entity.HasOne(e => e.IdScrimNavigation)
+                .WithMany(s => s.ScrimRequests)
+                .HasForeignKey(e => e.IdScrim)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(e => e.IdTeamNavigation)
+                .WithMany()
+                .HasForeignKey(e => e.IdTeam)
                 .OnDelete(DeleteBehavior.Restrict);
         });
     }

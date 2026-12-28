@@ -42,6 +42,7 @@ public class Program
                     "leagueoflegends.com", "riotgames.com", "op.gg", "u.gg", "dpm.lol", "leagueofgraphs.com");
                 services.AddScoped<ITeamWhispers, TeamWhispers>();
                 services.AddScoped<ITeamNotifications, TeamNotifications>();
+                services.AddScoped<IScrimNotifications, ScrimNotifications>();
                 services.Scan(scan => scan
                     .FromAssembliesOf(typeof(AppSettings))
                     .AddClasses(c => c.AssignableTo<IBusService>())

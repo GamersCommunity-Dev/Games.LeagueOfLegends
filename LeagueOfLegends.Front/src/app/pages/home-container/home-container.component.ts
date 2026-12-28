@@ -1,21 +1,32 @@
-import { Component, computed, inject, signal } from "@angular/core";
+import { Component, computed, inject, resource, signal } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { DecisionPromptComponent, SkeletonComponent, SkeletonTextComponent } from "@gamerscommunity-dev/gc-ui";
+import { LOL_GAME_URL } from "@core/constants/game.constants";
 import { GameMembershipStore } from "@core/stores/game-membership.store";
 import { HomeLatestPlayersComponent } from "@features/home/components/home-latest-players/home-latest-players.component";
 import { HomeLatestTeamsComponent } from "@features/home/components/home-latest-teams/home-latest-teams.component";
 import { HomeFeedStore } from "@features/home/stores/home-feed.store";
 import { LfgChatComponent } from "@features/lfg/components/lfg-chat/lfg-chat.component";
+import { ScrimListComponent } from "@features/scrims/components/scrim-list/scrim-list.component";
+import { ScrimsService } from "@features/scrims/services/scrims.service";
 import { CreateSheetWallComponent } from "@shared/components/create-sheet-wall/create-sheet-wall.component";
-import { NbCardModule } from "@nebular/theme";
+import { NbButtonModule, NbCardModule } from "@nebular/theme";
+import { ResourceUtils } from "@shared/utils/resource.utils";
+import { firstValueFrom } from "rxjs";
+
+const SCRIMS_SHOWN = 5;
 
 @Component({
     selector: "lol-home-container",
     standalone: true,
     imports: [
+        RouterLink,
+        NbButtonModule,
         NbCardModule,
         CreateSheetWallComponent,
         DecisionPromptComponent,
         LfgChatComponent,
+        ScrimListComponent,
         HomeLatestPlayersComponent,
         HomeLatestTeamsComponent,
         SkeletonComponent,
@@ -28,6 +39,16 @@ import { NbCardModule } from "@nebular/theme";
 export class HomeContainerComponent {
     public readonly store = inject(HomeFeedStore);
     public readonly membership = inject(GameMembershipStore);
+
+    public readonly scrimsLink = `${LOL_GAME_URL}/scrims`;
+    public readonly noScrims = $localize`:@@lol.home.scrims.empty:No team is looking for an opponent at the moment.`;
+
+    /** Next scrims looking for an opponent. */
+    public readonly scrims = resource({
+        params: () => (this.membership.loading() ? undefined : { player: this.membership.playerPublicId() }),
+        loader: async () => (await firstValueFrom(this.scrimsService.search())).slice(0, SCRIMS_SHOWN),
+    });
+    public readonly scrimsPending = computed(() => ResourceUtils.isPending(this.scrims));
 
     public readonly feedLoading = computed(() => this.store.loading() || this.membership.creating());
     public readonly promptOpen = computed(() => this.membership.shouldPromptSheetCreation() && !this.promptAnswered());
@@ -44,6 +65,7 @@ export class HomeContainerComponent {
 
     protected readonly rowPlaceholders = [0, 1, 2];
 
+    private readonly scrimsService = inject(ScrimsService);
     private readonly promptAnswered = signal(false);
 
     public onPromptCreate(): void {

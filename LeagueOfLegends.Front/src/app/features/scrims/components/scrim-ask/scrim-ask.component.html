@@ -1,0 +1,39 @@
+<p class="scrim-ask__intro" i18n="@@lol.scrim.ask.intro">
+    Your request signs up the whole team. The captain or the manager of {{ host() }} accepts or declines it.
+</p>
+<ul class="scrim-ask__teams">
+    @for (team of teams(); track team.publicId) {
+        <li class="scrim-ask__team">
+            <strong>{{ team.entitled }}</strong>
+            @if (team.refused) {
+                <p i18n="@@lol.scrim.ask.refused">The host declined the match.</p>
+            } @else if (team.requestPublicId; as request) {
+                <p class="scrim-ask__sent" i18n="@@lol.scrim.ask.sent">Request sent, waiting for an answer.</p>
+                <button
+                    nbButton
+                    outline
+                    fullWidth
+                    status="basic"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="takeBack.emit(request)"
+                >
+                    <span i18n="@@lol.scrim.ask.takeBack">Take the request back</span>
+                </button>
+            } @else if (team.busy) {
+                <p i18n="@@lol.scrim.ask.busy">This team already plays a confirmed match at that time.</p>
+            } @else {
+                <button
+                    nbButton
+                    fullWidth
+                    status="primary"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="ask.emit(team.publicId)"
+                >
+                    <span i18n="@@lol.scrim.ask.submit">Ask for the match</span>
+                </button>
+            }
+        </li>
+    }
+</ul>

@@ -1,0 +1,76 @@
+<form class="scrim-form" (ngSubmit)="submit()">
+    <div class="scrim-form__field">
+        <span i18n="@@lol.scrim.form.team">Team</span>
+        <nb-select
+            fullWidth
+            [ngModel]="team()"
+            (ngModelChange)="team.set($event)"
+            [ngModelOptions]="{ standalone: true }"
+        >
+            @for (option of teams(); track option.publicId) {
+                <nb-option [value]="option.publicId">{{ option.entitled }}</nb-option>
+            }
+        </nb-select>
+    </div>
+    <div class="scrim-form__field">
+        <label for="scrim-date" i18n="@@lol.scrim.form.date">Date</label>
+        <input
+            id="scrim-date"
+            nbInput
+            fullWidth
+            type="date"
+            [ngModel]="date()"
+            (ngModelChange)="date.set($event)"
+            [ngModelOptions]="{ standalone: true }"
+        />
+    </div>
+
+    <div class="scrim-form__pair">
+        <div class="scrim-form__field">
+            <label for="scrim-begin" i18n="@@lol.scrim.form.begin">Starts at</label>
+            <input
+                id="scrim-begin"
+                nbInput
+                fullWidth
+                type="time"
+                [ngModel]="beginTime()"
+                (ngModelChange)="beginTime.set($event)"
+                [ngModelOptions]="{ standalone: true }"
+            />
+        </div>
+        <div class="scrim-form__field">
+            <label for="scrim-end" i18n="@@lol.scrim.form.end">Ends around</label>
+            <input
+                id="scrim-end"
+                nbInput
+                fullWidth
+                type="time"
+                [ngModel]="endTime()"
+                (ngModelChange)="endTime.set($event)"
+                [ngModelOptions]="{ standalone: true }"
+            />
+        </div>
+    </div>
+    <div class="scrim-form__field">
+        <span i18n="@@lol.scrim.form.format">Format</span>
+        <nb-select
+            fullWidth
+            [ngModel]="format()"
+            (ngModelChange)="format.set($event)"
+            [ngModelOptions]="{ standalone: true }"
+        >
+            @for (option of formats; track option.value) {
+                <nb-option [value]="option.value">{{ option.label }}</nb-option>
+            }
+        </nb-select>
+    </div>
+    @if (inPast()) {
+        <p class="scrim-form__error" role="alert" i18n="@@lol.scrim.form.inPast">Pick a date in the future.</p>
+    }
+    @if (errorCode(); as code) {
+        <p class="scrim-form__error" role="alert">{{ errorMessage(code) }}</p>
+    }
+    <button nbButton fullWidth status="primary" type="submit" [disabled]="!canSave()">
+        <span i18n="@@lol.scrim.form.submit">Propose this scrim</span>
+    </button>
+</form>

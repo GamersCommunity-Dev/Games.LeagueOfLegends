@@ -12,6 +12,8 @@ import { LfgChatService } from "@features/lfg/services/lfg-chat.service";
 import { PostableTeamsService } from "@features/lfg/services/postable-teams.service";
 import { LfgRealtimeService } from "@features/lfg/services/lfg-realtime.service";
 import { PlayersService } from "@features/players/services/players.service";
+import { ScrimRequestsService } from "@features/scrims/services/scrim-requests.service";
+import { ScrimsService } from "@features/scrims/services/scrims.service";
 import { GamePostsService } from "@features/teams/services/game-posts.service";
 import { TeamApplicationsService } from "@features/teams/services/team-applications.service";
 import { TeamLinkService } from "@features/teams/services/team-link.service";
@@ -46,6 +48,8 @@ const lolRemoteProviders = [
     TeamLinkService,
     GamePostsService,
     TeamApplicationsService,
+    ScrimsService,
+    ScrimRequestsService,
     LfgChatService,
     PostableTeamsService,
     LfgRealtimeService,
@@ -103,6 +107,23 @@ export const leagueOfLegendsRoutes: Routes = [
                 data: { breadcrumb: $localize`:@@lol.breadcrumb.team:Team` },
                 loadComponent: () =>
                     import("./features/teams/pages/team-sheet/team-sheet.component").then((m) => m.TeamSheetComponent),
+            },
+            {
+                path: "scrims",
+                pathMatch: "full",
+                data: { breadcrumb: $localize`:@@lol.breadcrumb.scrims:Scrims` },
+                loadComponent: () =>
+                    import("./features/scrims/pages/scrim-board/scrim-board.component").then(
+                        (m) => m.ScrimBoardComponent,
+                    ),
+            },
+            {
+                path: "scrims/:publicId",
+                data: { breadcrumb: $localize`:@@lol.breadcrumb.scrim:Scrim` },
+                loadComponent: () =>
+                    import("./features/scrims/pages/scrim-sheet/scrim-sheet.component").then(
+                        (m) => m.ScrimSheetComponent,
+                    ),
             },
         ],
     },

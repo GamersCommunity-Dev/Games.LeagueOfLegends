@@ -25,6 +25,10 @@ export const routes: Routes = [
                     activePrefix: `${LOL_GAME_URL}/players`,
                     label: $localize`:@@lol.playground.nav.players:Players`,
                 },
+                {
+                    path: `${LOL_GAME_URL}/scrims`,
+                    label: $localize`:@@lol.playground.nav.scrims:Scrims`,
+                },
             ],
             gameSearch: {
                 path: `${LOL_GAME_URL}/search`,

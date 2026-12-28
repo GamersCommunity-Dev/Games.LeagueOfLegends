@@ -17,6 +17,7 @@ const PAGES = {
     "league-of-legends/sheet": "Climbing soloQ after work",
     "league-of-legends/search?type=teams": "Gold Lantern",
     "league-of-legends/search?type=players": "MiniLancer",
+    "league-of-legends/scrims": "Iron Circuit",
 };
 
 let server, browser, origin;

@@ -1,3 +1,4 @@
+using LeagueOfLegends.Consumer.Integration;
 using LeagueOfLegends.Database.Context;
 using LeagueOfLegends.Database.Models;
 using Microsoft.EntityFrameworkCore;
@@ -11,14 +12,17 @@ internal static class TeamRemoval
 {
     /// <summary>
     /// Removes the team and everything it owns, in the caller's unit of work: nothing is saved here.
+    /// Returns what to tell the teams it had scrims with, once saved.
     /// </summary>
-    public static async Task StageAsync(LeagueOfLegendsDbContext context, Team team, CancellationToken ct)
+    public static async Task<List<ScrimNotice>> StageAsync(LeagueOfLegendsDbContext context, Team team, CancellationToken ct)
     {
+        var notices = await ScrimWrites.StageTeamRemovalAsync(context, team, ct);
         context.TeamApplications.RemoveRange(await context.TeamApplications.Where(a => a.IdTeam == team.Id).ToListAsync(ct));
         context.GamePosts.RemoveRange(await context.GamePosts.Where(p => p.IdTeam == team.Id).ToListAsync(ct));
         context.LfgAds.RemoveRange(await context.LfgAds.Where(a => a.IdTeam == team.Id).ToListAsync(ct));
         context.TeamLinks.RemoveRange(await context.TeamLinks.Where(l => l.IdTeam == team.Id).ToListAsync(ct));
         context.TeamMembers.RemoveRange(await context.TeamMembers.Where(m => m.IdTeam == team.Id).ToListAsync(ct));
         context.Teams.Remove(team);
+        return notices;
     }
 }

@@ -10,6 +10,22 @@
 
     <div class="lol-hub__grid" [attr.aria-busy]="feedLoading() ? 'true' : null">
         <nb-card class="lol-hub__rail">
+            <nb-card-header class="lol-hub__head">
+                <span i18n="@@lol.home.scrims.label">Next scrims</span>
+                <a nbButton size="small" status="primary" [routerLink]="scrimsLink">
+                    <span i18n="@@lol.home.scrims.all">See the scrims</span>
+                </a>
+            </nb-card-header>
+            <nb-card-body>
+                @if (scrimsPending()) {
+                    <gc-skeleton-text [lines]="4" />
+                } @else {
+                    <lol-scrim-list [scrims]="scrims.hasValue() ? scrims.value() : []" [emptyMessage]="noScrims" />
+                }
+            </nb-card-body>
+        </nb-card>
+
+        <nb-card class="lol-hub__rail">
             <nb-card-header i18n="@@lol.home.players.label">Latest players</nb-card-header>
             <nb-card-body>
                 @if (feedLoading()) {

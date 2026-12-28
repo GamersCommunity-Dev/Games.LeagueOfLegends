@@ -1,0 +1,21 @@
+<ul class="scrim-list">
+    @for (scrim of scrims(); track scrim.publicId) {
+        <li>
+            <a class="scrim-list__row" [routerLink]="[scrimsLink, scrim.publicId]">
+                <span class="scrim-list__main">
+                    <strong class="scrim-list__title">{{ scrim.title() }}</strong>
+                    <span class="scrim-list__when">
+                        {{ scrim.begin | date: "fullDate" }}, {{ scrim.begin | date: "shortTime" }} –
+                        {{ scrim.end | date: "shortTime" }}
+                    </span>
+                    <span class="scrim-list__meta">{{ scrim.host.levelLabel() }} · {{ scrim.formatLabel() }}</span>
+                </span>
+                <span class="scrim-list__status" [class.scrim-list__status--active]="scrim.isActive()">
+                    {{ scrim.statusLabel() }}
+                </span>
+            </a>
+        </li>
+    } @empty {
+        <li class="scrim-list__empty">{{ emptyMessage() }}</li>
+    }
+</ul>

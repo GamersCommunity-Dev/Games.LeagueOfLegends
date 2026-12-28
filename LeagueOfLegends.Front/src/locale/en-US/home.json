@@ -43,6 +43,11 @@
                 "pickTeam": "Pick the team you are posting for to enable the composer.",
                 "teamPicker": "Post as…"
             },
+            "scrims": {
+                "all": "See the scrims",
+                "empty": "No team is looking for an opponent at the moment.",
+                "label": "Next scrims"
+            },
             "teams": {
                 "cta": "Discover this team",
                 "empty": "No teams yet.",

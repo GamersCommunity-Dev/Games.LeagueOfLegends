@@ -1,0 +1,101 @@
+{
+    "lol": {
+        "scrim": {
+            "ask": {
+                "busy": "Cette équipe a déjà un match confirmé sur ce créneau.",
+                "intro": "Votre demande engage toute l'équipe. Le capitaine ou le manager de {$INTERPOLATION} l'accepte ou la refuse.",
+                "leadersOnly": "Seuls le capitaine et le manager d'une équipe peuvent demander un match.",
+                "login": "Il faut un compte pour demander le match.",
+                "loginAction": "Se connecter",
+                "refused": "L'équipe hôte a refusé le match.",
+                "sent": "Demande envoyée, en attente de réponse.",
+                "submit": "Demander le match",
+                "takeBack": "Retirer la demande",
+                "title": "Jouer contre cette équipe"
+            },
+            "back": "Retour aux scrims",
+            "board": {
+                "allRegions": "Toutes les régions",
+                "failed": "Les scrims n'ont pas pu être chargés. Réessayez dans un instant.",
+                "leadersOnly": "Le capitaine et le manager d'une équipe proposent ses scrims et demandent des matchs aux autres équipes.",
+                "mine": "Scrims de mes équipes",
+                "noneMine": "Vos équipes n'ont aucun scrim prévu.",
+                "noneOpen": "Aucune équipe ne cherche d'adversaire pour le moment.",
+                "open": "Équipes qui cherchent un adversaire",
+                "propose": "Proposer un scrim",
+                "region": "Région",
+                "title": "Scrims"
+            },
+            "cancel": {
+                "confirm": "Annuler le scrim",
+                "heading": "Annuler ce scrim ?",
+                "keep": "Garder le match",
+                "message": "Les autres équipes sont prévenues. Cette action est définitive."
+            },
+            "error": {
+                "busy": "L'équipe a déjà un match confirmé sur ce créneau.",
+                "dates": "Un scrim commence d'ici trois mois et dure 12 heures au plus.",
+                "forbidden": "Seuls le capitaine et le manager agissent pour leur équipe.",
+                "limit": "Votre équipe propose déjà 10 scrims.",
+                "muted": "Vous êtes réduit au silence et ne pouvez pas publier.",
+                "notFound": "Ce scrim n'existe plus.",
+                "refused": "L'équipe hôte a déjà refusé votre équipe.",
+                "requestGone": "Cette équipe ne demande plus le match.",
+                "started": "Ce scrim a déjà commencé.",
+                "taken": "Ce scrim a déjà un adversaire.",
+                "unknown": "Cela n'a pas fonctionné. Réessayez dans un instant."
+            },
+            "form": {
+                "begin": "Commence à",
+                "date": "Date",
+                "end": "Finit vers",
+                "format": "Format",
+                "inPast": "Choisissez une date à venir.",
+                "submit": "Proposer ce scrim",
+                "team": "Équipe"
+            },
+            "format": {
+                "bo1": "Une manche",
+                "bo3": "Trois manches (BO3)",
+                "bo5": "Cinq manches (BO5)"
+            },
+            "requests": {
+                "accept": "Accepter",
+                "decline": "Refuser",
+                "intro": "Choisissez votre adversaire. Accepter une demande retire les deux équipes des autres scrims sur ce créneau.",
+                "none": "Aucune demande pour le moment. Vous serez prévenu dès qu'une équipe demande le match.",
+                "title": "Demandes de match"
+            },
+            "sheet": {
+                "host": "Équipe hôte",
+                "opponent": "Adversaire"
+            },
+            "status": {
+                "confirmed": "Match confirmé",
+                "open": "Adversaire recherché",
+                "received": "Demandes reçues : {$count}",
+                "sent": "Demande envoyée"
+            },
+            "team": {
+                "noLineUp": "Pas encore de titulaires.",
+                "unranked": "Non classé",
+                "visit": "Voir l'équipe"
+            },
+            "title": {
+                "match": "{$host} contre {$opponent}",
+                "open": "{$host} cherche un adversaire"
+            },
+            "toast": {
+                "accepted": "Match confirmé contre {$team}",
+                "declined": "Demande de {$team} refusée",
+                "sent": "Demande envoyée",
+                "takenBack": "Demande retirée"
+            },
+            "withdraw": {
+                "confirm": "Retirer mon équipe",
+                "heading": "Se retirer du match ?",
+                "message": "Les deux équipes sont prévenues et l'équipe hôte cherche un autre adversaire."
+            }
+        }
+    }
+}

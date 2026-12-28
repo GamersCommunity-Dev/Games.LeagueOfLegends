@@ -1,0 +1,74 @@
+:host {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.scrim-team__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.scrim-team__identity {
+    display: grid;
+    min-width: 0;
+}
+
+.scrim-team__name {
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.scrim-team__level {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.scrim-team__names {
+    margin: 0;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.scrim-team__players {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.scrim-team__player {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.5rem;
+    background: var(--gc-surface-2, #162033);
+    color: inherit;
+    text-decoration: none;
+}
+
+.scrim-team__player:hover {
+    color: inherit;
+    filter: brightness(1.2);
+}
+
+.scrim-team__player:focus-visible {
+    outline: 2px solid var(--gc-accent, currentColor);
+    outline-offset: 2px;
+}
+
+.scrim-team__lane {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0.85;
+}
+
+.scrim-team__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}

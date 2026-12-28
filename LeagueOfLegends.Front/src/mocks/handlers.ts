@@ -45,6 +45,22 @@ import {
     teamSheetByPublicId,
 } from "./catalog/orgs";
 import { pageByCursor } from "./catalog/search-page";
+import {
+    cancelMockScrim,
+    mockScrimByPublicId,
+    myMockScrims,
+    openMockScrims,
+    proposeMockScrim,
+    requestMockScrim,
+    reviewMockRequest,
+    takeBackMockRequest,
+    withdrawMockScrim,
+} from "./catalog/scrims";
+import { ScrimCreateRequestDto } from "@features/scrims/dto/scrim-create-request.dto";
+import { ScrimRequestCreateRequestDto } from "@features/scrims/dto/scrim-request-create-request.dto";
+import { ScrimRequestReviewRequestDto } from "@features/scrims/dto/scrim-request-review-request.dto";
+import { ScrimTargetDto } from "@features/scrims/dto/scrim-target.dto";
+import { ScrimDto } from "@features/scrims/dto/scrim.dto";
 import { mockTeamLinks, mockTeamPosts } from "./catalog/team-wall";
 import { TeamWallRequestDto } from "@features/teams/dto/team-wall-request.dto";
 import { GamePostDeleteRequestDto } from "@features/teams/dto/game-post-delete-request.dto";
@@ -61,7 +77,13 @@ const teamsUrl = gatewayUrl(environment.apiUrl, "leagueoflegends", "Teams");
 const teamApplicationsUrl = gatewayUrl(environment.apiUrl, "leagueoflegends", "TeamApplications");
 const gamePostsUrl = gatewayUrl(environment.apiUrl, "leagueoflegends", "GamePosts");
 const teamLinksUrl = gatewayUrl(environment.apiUrl, "leagueoflegends", "TeamLinks");
+const scrimsUrl = gatewayUrl(environment.apiUrl, "leagueoflegends", "Scrims");
+const scrimRequestsUrl = gatewayUrl(environment.apiUrl, "leagueoflegends", "ScrimRequests");
 const lfgAdsUrl = gatewayUrl(environment.apiUrl, "leagueoflegends", "LfgAds");
+
+function scrimResponse(scrim: ScrimDto | null): HttpResponse<ScrimDto | { Code: string }> {
+    return scrim ? HttpResponse.json(scrim) : HttpResponse.json({ Code: "SCRIM_NOT_FOUND" }, { status: 404 });
+}
 
 let player = { ...mockPlayerSheet };
 let hasPlayerSheet = !new URLSearchParams(location.search).has("noSheet");
@@ -566,6 +588,31 @@ export const handlers = [
                 .sort((left, right) => left.position - right.position),
         );
     }),
+    http.post(`${scrimsUrl}/actions/Search`, () => HttpResponse.json(openMockScrims())),
+    http.post(`${scrimsUrl}/actions/ListMine`, () => HttpResponse.json(myMockScrims())),
+    http.get(`${scrimsUrl}/:publicId`, ({ params }) =>
+        scrimResponse(mockScrimByPublicId(params["publicId"] as string)),
+    ),
+    http.post(`${scrimsUrl}/actions/Create`, async ({ request }) =>
+        HttpResponse.json(proposeMockScrim((await request.json()) as ScrimCreateRequestDto)),
+    ),
+    http.post(`${scrimsUrl}/actions/Cancel`, async ({ request }) => {
+        const { publicId } = (await request.json()) as ScrimTargetDto;
+        cancelMockScrim(publicId);
+        return HttpResponse.json({ publicId });
+    }),
+    http.post(`${scrimsUrl}/actions/Withdraw`, async ({ request }) =>
+        scrimResponse(withdrawMockScrim(((await request.json()) as ScrimTargetDto).publicId)),
+    ),
+    http.post(`${scrimRequestsUrl}/actions/Create`, async ({ request }) =>
+        scrimResponse(requestMockScrim((await request.json()) as ScrimRequestCreateRequestDto)),
+    ),
+    http.post(`${scrimRequestsUrl}/actions/Review`, async ({ request }) =>
+        scrimResponse(reviewMockRequest((await request.json()) as ScrimRequestReviewRequestDto)),
+    ),
+    http.post(`${scrimRequestsUrl}/actions/Delete`, async ({ request }) =>
+        scrimResponse(takeBackMockRequest(((await request.json()) as ScrimTargetDto).publicId)),
+    ),
     http.post(gatewayUrl(environment.apiUrl, "leagueoflegends", "HomeFeed", "actions", "Get"), () =>
         HttpResponse.json({
             ...mockHomeFeed,

@@ -1,0 +1,73 @@
+.scrim-sheet__back {
+    margin-bottom: 1rem;
+}
+
+.scrim-sheet__format {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.scrim-sheet__title {
+    margin: 0 0 0.6rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.scrim-sheet__when {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.scrim-sheet__when::first-letter {
+    text-transform: uppercase;
+}
+
+.scrim-sheet__status {
+    margin: 0.4rem 0 0;
+    font-weight: 600;
+}
+
+.scrim-sheet__status--active {
+    color: #7ff5cb;
+}
+
+.scrim-sheet__error {
+    margin: 0.75rem 0 0;
+    color: var(--color-danger-default, #ff3d71);
+}
+
+.scrim-sheet__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+.scrim-sheet__sides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.scrim-sheet__sides nb-card {
+    min-width: 0;
+    margin: 0;
+}
+
+.scrim-sheet__text {
+    margin: 0 0 1rem;
+}
+
+.scrim-sheet__request {
+    padding: 0.9rem 1rem;
+    border-radius: 0.6rem;
+    background: var(--gc-surface-2, #162033);
+}
+
+.scrim-sheet__request + .scrim-sheet__request {
+    margin-top: 0.75rem;
+}
