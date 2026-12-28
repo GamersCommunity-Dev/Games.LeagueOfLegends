@@ -320,7 +320,9 @@ public class LfgAdsService(
 
         var kind = team is null ? LfgAdKinds.Player : LfgAdKinds.Team;
         await EnsureNotInCooldownAsync(player.Id, team?.Id, kind, postedAt, ct);
-        await EnsureFollowsRulesAsync(player.Id, body, postedAt, ct);
+
+        // Players repost the same call every few minutes, as in a game channel: only the cooldown limits it.
+        rules.EnsureAllowed(body, []);
 
         var idLane = request.IdLane;
         if (idLane is { } laneId)
@@ -412,16 +414,5 @@ public class LfgAdsService(
 
         if (lastPostAt != default && postedAt - lastPostAt < PostCooldown)
             throw new BadRequestException("COOLDOWN", "Please wait before posting another LFG message");
-    }
-
-    private async Task EnsureFollowsRulesAsync(int idPlayer, string body, DateTime postedAt, CancellationToken ct)
-    {
-        var since = postedAt - rules.RepeatWindow;
-        var recent = await _context.LfgAds.AsNoTracking()
-            .Where(ad => ad.IdPlayer == idPlayer && ad.CreationDate > since)
-            .Select(ad => ad.Body)
-            .ToListAsync(ct);
-
-        rules.EnsureAllowed(body, recent);
     }
 }
