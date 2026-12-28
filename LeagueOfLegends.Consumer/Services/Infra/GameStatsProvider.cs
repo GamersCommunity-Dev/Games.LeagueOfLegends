@@ -18,11 +18,11 @@ public sealed class GameStatsProvider(LeagueOfLegendsDbContext context) : IGameS
 
         var players = context.Players.AsNoTracking();
         var teams = context.Teams.AsNoTracking();
-        var ads = context.LfgAds.AsNoTracking();
+        var messages = context.LfgAds.AsNoTracking();
         var applications = context.TeamApplications.AsNoTracking();
 
         // A team is active when something happened in it over the window: a change of its page, a new member,
-        // an application, an ad or a wall post.
+        // an application, a recruitment message or a wall post.
         var activeTeams = await teams.CountAsync(
             t => t.ModificationDate >= since
                  || t.TeamMembers.Any(m => m.CreationDate >= since)
@@ -31,14 +31,21 @@ public sealed class GameStatsProvider(LeagueOfLegendsDbContext context) : IGameS
                  || t.GamePosts.Any(p => p.CreationDate >= since),
             ct);
 
-        // A recruitment ad is answered when its team received an application while the ad was up.
-        var recruitAds = ads.Where(a => a.Kind == LfgAdKinds.Team && a.IdTeam != null && a.CreationDate >= since);
-        var recruitAdCount = await recruitAds.CountAsync(ct);
-        var answeredRecruitAds = await recruitAds.CountAsync(
-            a => applications.Any(app => app.IdTeam == a.IdTeam
-                                         && app.CreationDate >= a.CreationDate
-                                         && app.CreationDate <= a.ExpiresAt),
-            ct);
+        // LFG posts are chat messages, reposted every few minutes while someone is looking: none is an ad of its own.
+        // So the messages measure the traffic of the chats, and the need behind them is counted in players and teams.
+        var recentMessages = messages.Where(m => m.CreationDate >= since);
+        var recruiting = recentMessages.Where(m => m.Kind == LfgAdKinds.Team && m.IdTeam != null);
+        var recruitingTeams = await recruiting.Select(m => m.IdTeam).Distinct().CountAsync(ct);
+
+        // A team is answered when it received an application while one of its messages was in the chat, however
+        // many times it repeated itself.
+        var answeredTeams = await recruiting
+            .Where(m => applications.Any(app => app.IdTeam == m.IdTeam
+                                                && app.CreationDate >= m.CreationDate
+                                                && app.CreationDate <= m.ExpiresAt))
+            .Select(m => m.IdTeam)
+            .Distinct()
+            .CountAsync(ct);
 
         var accepted = applications.Where(a => a.IdStatusNavigation.Code == TeamApplicationStatusCodes.Accepted);
 
@@ -47,8 +54,10 @@ public sealed class GameStatsProvider(LeagueOfLegendsDbContext context) : IGameS
             Count("players", "Profiles", "Fiches", await players.CountAsync(ct), await players.CountAsync(p => p.CreationDate >= since, ct)),
             Count("teams", "Teams", "Teams", await teams.CountAsync(ct), await teams.CountAsync(t => t.CreationDate >= since, ct)),
             Count("teams.active", "Active teams (30 days)", "Teams actives (30 jours)", activeTeams),
-            Count("lfg.active", "Ads online", "Annonces en ligne", await ads.CountAsync(a => a.IsActive && a.ExpiresAt > now, ct), await ads.CountAsync(a => a.CreationDate >= since, ct)),
-            Percent("recruit.answered", "Team ads with an application (30 days)", "Annonces de team ayant reçu une candidature (30 jours)", answeredRecruitAds, recruitAdCount),
+            Count("lfg.messages", "Messages in the LFG and recruitment chats (30 days)", "Messages dans les tchats LFG et recrutement (30 jours)", await recentMessages.CountAsync(ct)),
+            Count("lfg.players", "Players who posted in the LFG chat (30 days)", "Joueurs ayant écrit dans le tchat LFG (30 jours)", await recentMessages.Where(m => m.Kind == LfgAdKinds.Player).Select(m => m.IdPlayer).Distinct().CountAsync(ct)),
+            Count("recruit.teams", "Teams recruiting in the chat (30 days)", "Teams recrutant dans le tchat (30 jours)", recruitingTeams),
+            Percent("recruit.teams.answered", "Recruiting teams that received an application (30 days)", "Teams qui recrutent ayant reçu une candidature (30 jours)", answeredTeams, recruitingTeams),
             Count("applications.accepted", "Accepted applications", "Candidatures acceptées", await accepted.CountAsync(ct), await accepted.CountAsync(a => a.ReviewedAt >= since, ct)),
         ];
     }
