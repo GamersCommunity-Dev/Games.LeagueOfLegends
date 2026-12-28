@@ -21,4 +21,9 @@ describe("leagueOfLegendsRoutes", () => {
         expect(child("teams")?.pathMatch).toBe("full");
         expect(child("teams/:publicId")?.loadComponent).toBeTruthy();
     });
+
+    it("opens the scrims and their sheet", () => {
+        expect(child("scrims")?.loadComponent).toBeTruthy();
+        expect(child("scrims/:publicId")?.loadComponent).toBeTruthy();
+    });
 });

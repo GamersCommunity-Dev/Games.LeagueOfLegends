@@ -1,0 +1,76 @@
+<section class="scrim-board gc-enter">
+    <h1 class="scrim-board__title gc-display" i18n="@@lol.scrim.board.title">Scrims</h1>
+
+    <div class="scrim-board__layout">
+        <div class="scrim-board__main">
+            @if (membership.playerPublicId()) {
+                <nb-card>
+                    <nb-card-header i18n="@@lol.scrim.board.mine">Scrims of my teams</nb-card-header>
+                    <nb-card-body>
+                        @if (minePending()) {
+                            <gc-skeleton-text [lines]="3" />
+                        } @else {
+                            <lol-scrim-list
+                                [scrims]="mine.hasValue() ? mine.value().scrims : []"
+                                [emptyMessage]="noneMine"
+                            />
+                        }
+                    </nb-card-body>
+                </nb-card>
+            }
+
+            <nb-card>
+                <nb-card-header class="scrim-board__head">
+                    <span i18n="@@lol.scrim.board.open">Teams looking for an opponent</span>
+                    @if (regions().length > 1) {
+                        <nb-select
+                            size="small"
+                            aria-label="Region"
+                            i18n-aria-label="@@lol.scrim.board.region"
+                            [ngModel]="region()"
+                            (ngModelChange)="region.set($event)"
+                        >
+                            <nb-option value="">
+                                <span i18n="@@lol.scrim.board.allRegions">All regions</span>
+                            </nb-option>
+                            @for (code of regions(); track code) {
+                                <nb-option [value]="code">{{ code | gameTerm }}</nb-option>
+                            }
+                        </nb-select>
+                    }
+                </nb-card-header>
+                <nb-card-body>
+                    @if (openPending()) {
+                        <gc-skeleton-text [lines]="6" />
+                    } @else if (open.status() === "error") {
+                        <p class="scrim-board__text" i18n="@@lol.scrim.board.failed">
+                            The scrims could not be loaded. Try again in a moment.
+                        </p>
+                    } @else {
+                        <lol-scrim-list [scrims]="shown()" [emptyMessage]="noneOpen" />
+                    }
+                </nb-card-body>
+            </nb-card>
+        </div>
+
+        <nb-card class="scrim-board__side">
+            <nb-card-header i18n="@@lol.scrim.board.propose">Propose a scrim</nb-card-header>
+            <nb-card-body>
+                @if (minePending() && membership.playerPublicId()) {
+                    <gc-skeleton-text [lines]="5" />
+                } @else if (mine.hasValue() && mine.value().teams.length > 0) {
+                    <lol-scrim-form
+                        [teams]="mine.value().teams"
+                        [saving]="saving()"
+                        [errorCode]="errorCode()"
+                        (propose)="onPropose($event)"
+                    />
+                } @else {
+                    <p class="scrim-board__text" i18n="@@lol.scrim.board.leadersOnly">
+                        The captain and the manager of a team propose its scrims, and ask the other teams for a match.
+                    </p>
+                }
+            </nb-card-body>
+        </nb-card>
+    </div>
+</section>

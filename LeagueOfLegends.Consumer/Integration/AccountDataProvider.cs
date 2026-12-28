@@ -14,7 +14,8 @@ namespace LeagueOfLegends.Consumer.Integration;
 public sealed class AccountDataProvider(
     LeagueOfLegendsDbContext context,
     ITeamWhispers whispers,
-    ITeamNotifications notifications) : IAccountDataProvider
+    ITeamNotifications notifications,
+    IScrimNotifications scrimNotifications) : IAccountDataProvider
 {
     public async Task<object?> ExportAsync(Guid accountId, CancellationToken ct = default)
     {
@@ -113,7 +114,7 @@ public sealed class AccountDataProvider(
         {
             var transferred = new List<Team>();
             var disbanded = new List<Guid>();
-            await StageTeamsAsync(player.Id, transferred, disbanded, ct);
+            var notices = await StageTeamsAsync(player.Id, transferred, disbanded, ct);
             await StageRowsAsync(player.Id, ct);
             context.Players.Remove(player);
             await context.SaveChangesAsync(ct);
@@ -126,6 +127,8 @@ public sealed class AccountDataProvider(
 
             foreach (var publicId in disbanded)
                 await whispers.OnDisbandedAsync(publicId, ct);
+
+            await scrimNotifications.SendAsync(notices, player.Id, ct);
         }
     }
 
@@ -164,13 +167,14 @@ public sealed class AccountDataProvider(
         return new[] { player.Nickname, player.GameName }.FirstOrDefault(n => !string.IsNullOrEmpty(n)) ?? "?";
     }
 
-    private async Task StageTeamsAsync(int playerId, List<Team> transferred, List<Guid> disbanded, CancellationToken ct)
+    private async Task<List<ScrimNotice>> StageTeamsAsync(int playerId, List<Team> transferred, List<Guid> disbanded, CancellationToken ct)
     {
+        var notices = new List<ScrimNotice>();
         foreach (var team in await context.Teams.Where(t => t.IdCaptain == playerId).ToListAsync(ct))
         {
             if (await FindSuccessorAsync(team.Id, playerId, ct) is not { } successor)
             {
-                await TeamRemoval.StageAsync(context, team, ct);
+                notices.AddRange(await TeamRemoval.StageAsync(context, team, ct));
                 disbanded.Add(team.PublicId);
                 continue;
             }
@@ -182,6 +186,8 @@ public sealed class AccountDataProvider(
             team.ModificationDate = now;
             transferred.Add(team);
         }
+
+        return notices;
     }
 
     private async Task StageRowsAsync(int id, CancellationToken ct)

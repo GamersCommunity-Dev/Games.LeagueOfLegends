@@ -1,0 +1,101 @@
+{
+    "lol": {
+        "scrim": {
+            "ask": {
+                "busy": "This team already plays a confirmed match at that time.",
+                "intro": " Your request signs up the whole team. The captain or the manager of {$INTERPOLATION} accepts or declines it.\n",
+                "leadersOnly": " Only the captain and the manager of a team ask for a match. ",
+                "login": " You need an account to ask for the match. ",
+                "loginAction": "Log in",
+                "refused": "The host declined the match.",
+                "sent": "Request sent, waiting for an answer.",
+                "submit": "Ask for the match",
+                "takeBack": "Take the request back",
+                "title": "Play against this team"
+            },
+            "back": "Back to the scrims",
+            "board": {
+                "allRegions": "All regions",
+                "failed": " The scrims could not be loaded. Try again in a moment. ",
+                "leadersOnly": " The captain and the manager of a team propose its scrims, and ask the other teams for a match. ",
+                "mine": "Scrims of my teams",
+                "noneMine": "Your teams have no scrim planned.",
+                "noneOpen": "No team is looking for an opponent at the moment.",
+                "open": "Teams looking for an opponent",
+                "propose": "Propose a scrim",
+                "region": "Region",
+                "title": "Scrims"
+            },
+            "cancel": {
+                "confirm": "Cancel the scrim",
+                "heading": "Cancel this scrim?",
+                "keep": "Keep the match",
+                "message": "The other teams are told. This cannot be undone."
+            },
+            "error": {
+                "busy": "The team already plays a confirmed match at that time.",
+                "dates": "A scrim starts within three months and lasts 12 hours at most.",
+                "forbidden": "Only the captain and the manager act for their team.",
+                "limit": "Your team already proposes 10 scrims.",
+                "muted": "You are muted and cannot publish.",
+                "notFound": "This scrim no longer exists.",
+                "refused": "The host already declined your team.",
+                "requestGone": "This team is no longer asking for the match.",
+                "started": "This scrim has already started.",
+                "taken": "This scrim already has an opponent.",
+                "unknown": "This did not work. Try again in a moment."
+            },
+            "form": {
+                "begin": "Starts at",
+                "date": "Date",
+                "end": "Ends around",
+                "format": "Format",
+                "inPast": "Pick a date in the future.",
+                "submit": "Propose this scrim",
+                "team": "Team"
+            },
+            "format": {
+                "bo1": "One game",
+                "bo3": "Best of three",
+                "bo5": "Best of five"
+            },
+            "requests": {
+                "accept": "Accept",
+                "decline": "Decline",
+                "intro": " Pick your opponent. Accepting a team withdraws you both from the other scrims at that time. ",
+                "none": " No request yet. You are told as soon as a team asks for the match. ",
+                "title": "Match requests"
+            },
+            "sheet": {
+                "host": "Host",
+                "opponent": "Opponent"
+            },
+            "status": {
+                "confirmed": "Match confirmed",
+                "open": "Opponent wanted",
+                "received": "Requests received: {$count}",
+                "sent": "Request sent"
+            },
+            "team": {
+                "noLineUp": "No main roster yet.",
+                "unranked": "Unranked",
+                "visit": "See the team"
+            },
+            "title": {
+                "match": "{$host} vs {$opponent}",
+                "open": "{$host} is looking for an opponent"
+            },
+            "toast": {
+                "accepted": "Match confirmed against {$team}",
+                "declined": "Request of {$team} declined",
+                "sent": "Request sent",
+                "takenBack": "Request taken back"
+            },
+            "withdraw": {
+                "confirm": "Withdraw my team",
+                "heading": "Withdraw from the match?",
+                "message": "Both teams are told, and the host looks for another opponent."
+            }
+        }
+    }
+}

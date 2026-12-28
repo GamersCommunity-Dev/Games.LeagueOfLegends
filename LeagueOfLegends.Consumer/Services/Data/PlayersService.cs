@@ -28,7 +28,7 @@ public class PlayersService(
     };
 
     /// <summary>Ladder order used both by the options catalog and by the minimum-tier search filter.</summary>
-    private static readonly string[] SoloTierOrder =
+    internal static readonly string[] SoloTierOrder =
     [
         "iron", "bronze", "silver", "gold", "platinum", "emerald", "diamond", "master", "grandmaster", "challenger",
     ];

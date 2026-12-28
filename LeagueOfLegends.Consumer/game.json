@@ -6,7 +6,8 @@
   "navigation": [
     { "path": "/sheet", "label": { "en": "My profile", "fr": "Ma fiche" } },
     { "path": "/search", "query": { "type": "teams" }, "activePrefix": "/teams", "label": { "en": "Teams", "fr": "Équipes" } },
-    { "path": "/search", "query": { "type": "players" }, "activePrefix": "/players", "label": { "en": "Players", "fr": "Joueurs" } }
+    { "path": "/search", "query": { "type": "players" }, "activePrefix": "/players", "label": { "en": "Players", "fr": "Joueurs" } },
+    { "path": "/scrims", "label": { "en": "Scrims", "fr": "Scrims" } }
   ],
   "search": { "path": "/search", "label": { "en": "Search a player or a team", "fr": "Rechercher un joueur ou une équipe" } },
   "resources": [
@@ -18,6 +19,8 @@
     { "name": "TeamApplications", "private": ["Create", "ListMine", "Withdraw", "List", "Review"] },
     { "name": "GamePosts", "public": ["ListTeamWall"], "private": ["Create", "ListPending", "Update", "Moderate", "Delete"] },
     { "name": "TeamLinks", "public": ["List"], "private": ["Create", "Update", "Reorder", "Delete"] },
+    { "name": "Scrims", "public": ["Get", "Search"], "private": ["ListMine", "Create", "Cancel", "Withdraw"] },
+    { "name": "ScrimRequests", "private": ["Create", "Review", "Delete"] },
     { "name": "PlayerPictures", "public": ["List"], "private": ["Create", "Update", "Delete"] },
     { "name": "PlayerVideos", "public": ["List"], "private": ["Create", "Update", "Delete"] },
     { "name": "PlayerStreams", "public": ["List"], "private": ["Create", "Update", "Delete"] }
@@ -37,6 +40,16 @@
       "key": "team_captaincy",
       "label": { "en": "Teams handed to me", "fr": "Équipes qui me sont confiées" },
       "description": { "en": "The captain of your team leaves the site and you take over.", "fr": "Le capitaine de votre équipe quitte le site et vous prenez la relève." }
+    },
+    {
+      "key": "scrim_request",
+      "label": { "en": "Match requests", "fr": "Demandes de match" },
+      "description": { "en": "A team asks to play a scrim you proposed as captain or manager.", "fr": "Une équipe demande à jouer un scrim que vous avez proposé en tant que capitaine ou manager." }
+    },
+    {
+      "key": "scrim_update",
+      "label": { "en": "Scrims of my teams", "fr": "Scrims de mes équipes" },
+      "description": { "en": "A match is confirmed, declined or cancelled.", "fr": "Un match est confirmé, refusé ou annulé." }
     }
   ]
 }

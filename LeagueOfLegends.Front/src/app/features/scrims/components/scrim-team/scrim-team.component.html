@@ -1,0 +1,38 @@
+<div class="scrim-team__head">
+    @if (team().averageTier; as tier) {
+        <lol-rank-emblem [tier]="tier" />
+    }
+    <div class="scrim-team__identity">
+        <strong class="scrim-team__name">{{ team().entitled }}</strong>
+        <span class="scrim-team__level">{{ team().levelLabel() }}</span>
+    </div>
+</div>
+
+@if (team().lineUp.length === 0) {
+    <p class="scrim-team__names" i18n="@@lol.scrim.team.noLineUp">No main roster yet.</p>
+} @else if (compact()) {
+    <p class="scrim-team__names">{{ names() }}</p>
+} @else {
+    <ul class="scrim-team__players">
+        @for (player of team().lineUp; track player.playerPublicId) {
+            <li>
+                <a class="scrim-team__player" [routerLink]="[playersLink, player.playerPublicId]">
+                    <strong>{{ player.nickname }}</strong>
+                    @if (player.laneCode; as lane) {
+                        <span class="scrim-team__lane">
+                            <lol-lane-icon [code]="lane" />
+                            {{ player.laneLabel() }}
+                        </span>
+                    }
+                </a>
+            </li>
+        }
+    </ul>
+}
+
+<div class="scrim-team__actions">
+    <ng-content />
+    <a nbButton outline size="small" status="basic" [routerLink]="[teamsLink, team().publicId]">
+        <span i18n="@@lol.scrim.team.visit">See the team</span>
+    </a>
+</div>

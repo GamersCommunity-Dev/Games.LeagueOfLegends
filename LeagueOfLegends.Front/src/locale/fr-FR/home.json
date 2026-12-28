@@ -43,6 +43,11 @@
                 "pickTeam": "Choisissez l'équipe pour laquelle vous publiez afin d'activer la saisie.",
                 "teamPicker": "Publier en tant que…"
             },
+            "scrims": {
+                "all": "Voir les scrims",
+                "empty": "Aucune équipe ne cherche d'adversaire pour le moment.",
+                "label": "Prochains scrims"
+            },
             "teams": {
                 "cta": "Découvrir cette équipe",
                 "empty": "Aucune équipe pour le moment.",

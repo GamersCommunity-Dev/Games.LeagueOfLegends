@@ -1,0 +1,157 @@
+<section class="scrim-sheet gc-enter">
+    <a class="scrim-sheet__back" nbButton ghost size="small" status="basic" [routerLink]="scrimsLink">
+        <nb-icon icon="arrow-back-outline" />
+        <span i18n="@@lol.scrim.back">Back to the scrims</span>
+    </a>
+
+    @if (loading()) {
+        <nb-card>
+            <nb-card-body><gc-skeleton-text [lines]="8" /></nb-card-body>
+        </nb-card>
+    } @else if (failure(); as message) {
+        <nb-card>
+            <nb-card-body>{{ message }}</nb-card-body>
+        </nb-card>
+    } @else if (scrim.value(); as sheet) {
+        <nb-card>
+            <nb-card-body>
+                <p class="scrim-sheet__format">{{ sheet.summary.formatLabel() }}</p>
+                <h1 class="scrim-sheet__title gc-display">{{ sheet.summary.title() }}</h1>
+                <p class="scrim-sheet__when">
+                    {{ sheet.summary.begin | date: "fullDate" }}, {{ sheet.summary.begin | date: "shortTime" }} –
+                    {{ sheet.summary.end | date: "shortTime" }}
+                </p>
+                <p class="scrim-sheet__status" [class.scrim-sheet__status--active]="sheet.summary.isActive()">
+                    {{ sheet.summary.statusLabel() }}
+                </p>
+                @if (errorCode(); as code) {
+                    <p class="scrim-sheet__error" role="alert">{{ errorMessage(code) }}</p>
+                }
+                @if (!sheet.summary.hasStarted() && (sheet.summary.canManage || sheet.canWithdraw)) {
+                    <div class="scrim-sheet__actions">
+                        @if (sheet.summary.canManage) {
+                            <button
+                                nbButton
+                                outline
+                                size="small"
+                                status="danger"
+                                type="button"
+                                (click)="asking.set('cancel')"
+                            >
+                                <nb-icon icon="trash-2-outline" />
+                                <span i18n="@@lol.scrim.cancel.confirm">Cancel the scrim</span>
+                            </button>
+                        }
+                        @if (sheet.canWithdraw) {
+                            <button
+                                nbButton
+                                outline
+                                size="small"
+                                status="danger"
+                                type="button"
+                                (click)="asking.set('withdraw')"
+                            >
+                                <nb-icon icon="log-out-outline" />
+                                <span i18n="@@lol.scrim.withdraw.confirm">Withdraw my team</span>
+                            </button>
+                        }
+                    </div>
+                }
+            </nb-card-body>
+        </nb-card>
+
+        <div class="scrim-sheet__sides">
+            <nb-card>
+                <nb-card-header i18n="@@lol.scrim.sheet.host">Host</nb-card-header>
+                <nb-card-body><lol-scrim-team [team]="sheet.summary.host" /></nb-card-body>
+            </nb-card>
+
+            @if (sheet.summary.opponent; as opponent) {
+                <nb-card>
+                    <nb-card-header i18n="@@lol.scrim.sheet.opponent">Opponent</nb-card-header>
+                    <nb-card-body><lol-scrim-team [team]="opponent" /></nb-card-body>
+                </nb-card>
+            } @else if (!sheet.summary.hasStarted()) {
+                @if (sheet.summary.canManage) {
+                    <nb-card>
+                        <nb-card-header i18n="@@lol.scrim.requests.title">Match requests</nb-card-header>
+                        <nb-card-body>
+                            @if (sheet.requests.length > 0) {
+                                <p class="scrim-sheet__text" i18n="@@lol.scrim.requests.intro">
+                                    Pick your opponent. Accepting a team withdraws you both from the other scrims at
+                                    that time.
+                                </p>
+                            } @else {
+                                <p class="scrim-sheet__text" i18n="@@lol.scrim.requests.none">
+                                    No request yet. You are told as soon as a team asks for the match.
+                                </p>
+                            }
+                            @for (request of sheet.requests; track request.publicId) {
+                                <lol-scrim-team class="scrim-sheet__request" [compact]="true" [team]="request.team">
+                                    <button
+                                        nbButton
+                                        size="small"
+                                        status="primary"
+                                        type="button"
+                                        [disabled]="saving()"
+                                        (click)="onReview(request, true)"
+                                    >
+                                        <span i18n="@@lol.scrim.requests.accept">Accept</span>
+                                    </button>
+                                    <button
+                                        nbButton
+                                        outline
+                                        size="small"
+                                        status="danger"
+                                        type="button"
+                                        [disabled]="saving()"
+                                        (click)="onReview(request, false)"
+                                    >
+                                        <span i18n="@@lol.scrim.requests.decline">Decline</span>
+                                    </button>
+                                </lol-scrim-team>
+                            }
+                        </nb-card-body>
+                    </nb-card>
+                } @else {
+                    <nb-card>
+                        <nb-card-header i18n="@@lol.scrim.ask.title">Play against this team</nb-card-header>
+                        <nb-card-body>
+                            @if (!membership.isAuthenticated()) {
+                                <p class="scrim-sheet__text" i18n="@@lol.scrim.ask.login">
+                                    You need an account to ask for the match.
+                                </p>
+                                <a href="/users/login" nbButton fullWidth status="primary">
+                                    <span i18n="@@lol.scrim.ask.loginAction">Log in</span>
+                                </a>
+                            } @else if (sheet.viewerTeams.length > 0) {
+                                <lol-scrim-ask
+                                    [host]="sheet.summary.host.entitled"
+                                    [teams]="sheet.viewerTeams"
+                                    [saving]="saving()"
+                                    (ask)="onAsk($event)"
+                                    (takeBack)="onTakeBack($event)"
+                                />
+                            } @else {
+                                <p class="scrim-sheet__text" i18n="@@lol.scrim.ask.leadersOnly">
+                                    Only the captain and the manager of a team ask for a match.
+                                </p>
+                            }
+                        </nb-card-body>
+                    </nb-card>
+                }
+            }
+        </div>
+
+        <gc-decision-prompt
+            [open]="asking() !== null"
+            [heading]="prompt().heading"
+            [message]="prompt().message"
+            [primaryLabel]="prompt().confirm"
+            [secondaryLabel]="keepLabel"
+            [busy]="saving()"
+            (primary)="onConfirm()"
+            (secondary)="asking.set(null)"
+        />
+    }
+</section>

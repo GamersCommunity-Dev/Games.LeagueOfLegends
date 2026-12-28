@@ -62,6 +62,34 @@ namespace LeagueOfLegends.Database.Migrations
                     b.ToTable("OutboxMessage", (string)null);
                 });
 
+            modelBuilder.Entity("GamersCommunity.Core.Platform.PlatformUserSnapshot", b =>
+                {
+                    b.Property<Guid>("PlatformUserPublicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AvatarUrl")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("nvarchar(512)");
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
+                    b.Property<string>("Nickname")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime");
+
+                    b.HasKey("PlatformUserPublicId");
+
+                    b.ToTable("PlatformUserSnapshot", (string)null);
+                });
+
             modelBuilder.Entity("LeagueOfLegends.Database.Models.Champion", b =>
                 {
                     b.Property<int>("Id")
@@ -284,34 +312,6 @@ namespace LeagueOfLegends.Database.Migrations
                     b.HasIndex("IsActive", "ExpiresAt", "Kind", "CreationDate");
 
                     b.ToTable("LfgAds", (string)null);
-                });
-
-            modelBuilder.Entity("LeagueOfLegends.Database.Models.PlatformUserSnapshot", b =>
-                {
-                    b.Property<Guid>("PlatformUserPublicId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("AvatarUrl")
-                        .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("nvarchar(512)");
-
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(8)
-                        .HasColumnType("nvarchar(8)");
-
-                    b.Property<string>("Nickname")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime");
-
-                    b.HasKey("PlatformUserPublicId");
-
-                    b.ToTable("PlatformUserSnapshot", (string)null);
                 });
 
             modelBuilder.Entity("LeagueOfLegends.Database.Models.Player", b =>
@@ -697,6 +697,105 @@ namespace LeagueOfLegends.Database.Migrations
                         .IsUnique();
 
                     b.ToTable("Regions", (string)null);
+                });
+
+            modelBuilder.Entity("LeagueOfLegends.Database.Models.Scrim", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("(getdate())");
+
+                    b.Property<DateTime>("DateHourBegin")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime>("DateHourEnd")
+                        .HasColumnType("datetime");
+
+                    b.Property<string>("Format")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int?>("IdOpponent")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdTeam")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ModificationDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("(getdate())");
+
+                    b.Property<Guid>("PublicId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWSEQUENTIALID()");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DateHourBegin");
+
+                    b.HasIndex("IdOpponent");
+
+                    b.HasIndex("IdTeam");
+
+                    b.HasIndex("PublicId")
+                        .IsUnique();
+
+                    b.ToTable("Scrims", (string)null);
+                });
+
+            modelBuilder.Entity("LeagueOfLegends.Database.Models.ScrimRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("(getdate())");
+
+                    b.Property<int>("IdScrim")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdTeam")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ModificationDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("(getdate())");
+
+                    b.Property<Guid>("PublicId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWSEQUENTIALID()");
+
+                    b.Property<bool>("Refused")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdTeam");
+
+                    b.HasIndex("PublicId")
+                        .IsUnique();
+
+                    b.HasIndex("IdScrim", "IdTeam")
+                        .IsUnique();
+
+                    b.ToTable("ScrimRequests", (string)null);
                 });
 
             modelBuilder.Entity("LeagueOfLegends.Database.Models.Team", b =>
@@ -1171,6 +1270,43 @@ namespace LeagueOfLegends.Database.Migrations
                     b.Navigation("IdPlayerNavigation");
                 });
 
+            modelBuilder.Entity("LeagueOfLegends.Database.Models.Scrim", b =>
+                {
+                    b.HasOne("LeagueOfLegends.Database.Models.Team", "IdOpponentNavigation")
+                        .WithMany()
+                        .HasForeignKey("IdOpponent")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("LeagueOfLegends.Database.Models.Team", "IdTeamNavigation")
+                        .WithMany()
+                        .HasForeignKey("IdTeam")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("IdOpponentNavigation");
+
+                    b.Navigation("IdTeamNavigation");
+                });
+
+            modelBuilder.Entity("LeagueOfLegends.Database.Models.ScrimRequest", b =>
+                {
+                    b.HasOne("LeagueOfLegends.Database.Models.Scrim", "IdScrimNavigation")
+                        .WithMany("ScrimRequests")
+                        .HasForeignKey("IdScrim")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LeagueOfLegends.Database.Models.Team", "IdTeamNavigation")
+                        .WithMany()
+                        .HasForeignKey("IdTeam")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("IdScrimNavigation");
+
+                    b.Navigation("IdTeamNavigation");
+                });
+
             modelBuilder.Entity("LeagueOfLegends.Database.Models.Team", b =>
                 {
                     b.HasOne("LeagueOfLegends.Database.Models.Player", "IdCaptainNavigation")
@@ -1341,6 +1477,11 @@ namespace LeagueOfLegends.Database.Migrations
                     b.Navigation("Players");
 
                     b.Navigation("Teams");
+                });
+
+            modelBuilder.Entity("LeagueOfLegends.Database.Models.Scrim", b =>
+                {
+                    b.Navigation("ScrimRequests");
                 });
 
             modelBuilder.Entity("LeagueOfLegends.Database.Models.Team", b =>

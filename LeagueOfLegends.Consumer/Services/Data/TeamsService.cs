@@ -16,7 +16,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LeagueOfLegends.Consumer.Services.Data;
 
-public class TeamsService(LeagueOfLegendsDbContext context, ITeamWhispers whispers) : IBusService
+public class TeamsService(
+    LeagueOfLegendsDbContext context,
+    ITeamWhispers whispers,
+    IScrimNotifications scrimNotifications) : IBusService
 {
     private const int MaxSearchTake = 50;
     private const int RosterPlayerSeats = 5;
@@ -613,9 +616,10 @@ public class TeamsService(LeagueOfLegendsDbContext context, ITeamWhispers whispe
             throw new BadRequestException("CONFIRMATION_MISMATCH", "Type the team handle to confirm");
 
         var publicId = team.PublicId;
-        await TeamRemoval.StageAsync(_context, team, ct);
+        var notices = await TeamRemoval.StageAsync(_context, team, ct);
         await _context.SaveChangesAsync(ct);
         await whispers.OnDisbandedAsync(publicId, ct);
+        await scrimNotifications.SendAsync(notices, caller.Id, ct);
         return new TeamDisbandResult { PublicId = publicId, Handle = handle };
     }
 

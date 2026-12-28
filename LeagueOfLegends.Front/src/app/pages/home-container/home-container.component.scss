@@ -31,6 +31,19 @@ lol-create-sheet-wall {
     letter-spacing: 0.04em;
 }
 
+.lol-hub__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+/* The theme spaces out the texts of a header. */
+.lol-hub__head > span {
+    margin: 0;
+}
+
 .lol-hub__row-skeletons {
     display: grid;
     gap: 0.5rem;

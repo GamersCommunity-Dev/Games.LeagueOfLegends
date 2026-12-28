@@ -2,6 +2,8 @@
     "lol": {
         "breadcrumb": {
             "player": "Joueur",
+            "scrim": "Scrim",
+            "scrims": "Scrims",
             "search": "Recherche",
             "team": "Équipe"
         }
