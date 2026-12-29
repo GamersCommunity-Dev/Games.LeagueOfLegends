@@ -15,7 +15,10 @@
     } @else if (scrim.value(); as sheet) {
         <nb-card>
             <nb-card-body>
-                <p class="scrim-sheet__format">{{ sheet.summary.formatLabel() }}</p>
+                <div class="scrim-sheet__head">
+                    <p class="scrim-sheet__format">{{ sheet.summary.formatLabel() }}</p>
+                    <gc-share-button [path]="sharePath()" />
+                </div>
                 <h1 class="scrim-sheet__title gc-display">{{ sheet.summary.title() }}</h1>
                 <p class="scrim-sheet__when">
                     {{ sheet.summary.begin | date: "fullDate" }}, {{ sheet.summary.begin | date: "shortTime" }} –

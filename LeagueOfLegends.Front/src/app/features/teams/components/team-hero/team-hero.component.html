@@ -36,32 +36,32 @@
         </div>
     </div>
 
-    @if (sheet.viewerRank || canEdit()) {
-        <div class="team-hero__aside">
-            @if (sheet.viewerRank) {
-                <p class="team-hero__badge">{{ sheet.viewerRank | gameTerm }}</p>
-            }
+    <div class="team-hero__aside">
+        @if (sheet.viewerRank) {
+            <p class="team-hero__badge">{{ sheet.viewerRank | gameTerm }}</p>
+        }
 
-            @if (canEdit()) {
-                <button
-                    class="team-hero__edit"
-                    nbButton
-                    ghost
-                    size="small"
-                    status="basic"
-                    type="button"
-                    [attr.aria-expanded]="settingsOpen()"
-                    aria-controls="team-settings"
-                    (click)="settingsOpen.set(!settingsOpen())"
-                >
-                    <nb-icon [icon]="settingsOpen() ? 'close-outline' : 'edit-2-outline'" />
-                    @if (settingsOpen()) {
-                        <span i18n="@@lol.team.hero.close">Close</span>
-                    } @else {
-                        <span i18n="@@lol.team.hero.edit">Edit</span>
-                    }
-                </button>
-            }
-        </div>
-    }
+        @if (canEdit()) {
+            <button
+                class="team-hero__edit"
+                nbButton
+                ghost
+                size="small"
+                status="basic"
+                type="button"
+                [attr.aria-expanded]="settingsOpen()"
+                aria-controls="team-settings"
+                (click)="settingsOpen.set(!settingsOpen())"
+            >
+                <nb-icon [icon]="settingsOpen() ? 'close-outline' : 'edit-2-outline'" />
+                @if (settingsOpen()) {
+                    <span i18n="@@lol.team.hero.close">Close</span>
+                } @else {
+                    <span i18n="@@lol.team.hero.edit">Edit</span>
+                }
+            </button>
+        }
+
+        <gc-share-button [path]="sharePath()" />
+    </div>
 </header>

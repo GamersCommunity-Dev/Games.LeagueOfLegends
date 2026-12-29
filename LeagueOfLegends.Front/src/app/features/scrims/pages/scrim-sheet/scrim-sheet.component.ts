@@ -1,7 +1,7 @@
 import { DatePipe } from "@angular/common";
 import { Component, computed, inject, input, resource, signal } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
-import { DecisionPromptComponent, SkeletonTextComponent } from "@gamerscommunity-dev/gc-ui";
+import { DecisionPromptComponent, ShareButtonComponent, SkeletonTextComponent } from "@gamerscommunity-dev/gc-ui";
 import { LOL_GAME_URL } from "@core/constants/game.constants";
 import { GameMembershipStore } from "@core/stores/game-membership.store";
 import { ScrimAskComponent } from "@features/scrims/components/scrim-ask/scrim-ask.component";
@@ -25,6 +25,7 @@ import { firstValueFrom, Observable } from "rxjs";
         NbCardModule,
         NbIconModule,
         DecisionPromptComponent,
+        ShareButtonComponent,
         SkeletonTextComponent,
         ScrimAskComponent,
         ScrimTeamComponent,
@@ -39,6 +40,7 @@ export class ScrimSheetComponent {
     protected readonly membership = inject(GameMembershipStore);
 
     protected readonly scrimsLink = `${LOL_GAME_URL}/scrims`;
+    protected readonly sharePath = computed(() => `${LOL_GAME_URL}/scrims/${this.publicId()}`);
     protected readonly errorMessage = scrimErrorMessage;
 
     protected readonly prompts = {
