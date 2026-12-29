@@ -10,7 +10,7 @@ import { LfgChatComponent } from "@features/lfg/components/lfg-chat/lfg-chat.com
 import { ScrimListComponent } from "@features/scrims/components/scrim-list/scrim-list.component";
 import { ScrimsService } from "@features/scrims/services/scrims.service";
 import { CreateSheetWallComponent } from "@shared/components/create-sheet-wall/create-sheet-wall.component";
-import { NbButtonModule, NbCardModule } from "@nebular/theme";
+import { NbButtonModule, NbCardModule, NbIconModule, NbTooltipModule } from "@nebular/theme";
 import { ResourceUtils } from "@shared/utils/resource.utils";
 import { firstValueFrom } from "rxjs";
 
@@ -23,6 +23,8 @@ const SCRIMS_SHOWN = 5;
         RouterLink,
         NbButtonModule,
         NbCardModule,
+        NbIconModule,
+        NbTooltipModule,
         CreateSheetWallComponent,
         DecisionPromptComponent,
         LfgChatComponent,
