@@ -12,8 +12,18 @@
         <nb-card class="lol-hub__rail">
             <nb-card-header class="lol-hub__head">
                 <span i18n="@@lol.home.scrims.label">Next scrims</span>
-                <a nbButton size="small" status="primary" [routerLink]="scrimsLink">
-                    <span i18n="@@lol.home.scrims.all">See the scrims</span>
+                <a
+                    class="lol-hub__add"
+                    nbButton
+                    size="tiny"
+                    status="primary"
+                    [routerLink]="scrimsLink"
+                    nbTooltip="See the scrims"
+                    i18n-nbTooltip="@@lol.home.scrims.all"
+                    aria-label="See the scrims"
+                    i18n-aria-label="@@lol.home.scrims.all"
+                >
+                    <nb-icon icon="plus-outline" />
                 </a>
             </nb-card-header>
             <nb-card-body>
@@ -46,8 +56,18 @@
         <nb-card class="lol-hub__rail">
             <nb-card-header class="lol-hub__head">
                 <span i18n="@@lol.home.teams.label">Latest teams</span>
-                <a nbButton size="small" status="primary" [routerLink]="foundTeamLink">
-                    <span i18n="@@lol.team.directory.found">Found a team</span>
+                <a
+                    class="lol-hub__add"
+                    nbButton
+                    size="tiny"
+                    status="primary"
+                    [routerLink]="foundTeamLink"
+                    nbTooltip="Found a team"
+                    i18n-nbTooltip="@@lol.team.directory.found"
+                    aria-label="Found a team"
+                    i18n-aria-label="@@lol.team.directory.found"
+                >
+                    <nb-icon icon="plus-outline" />
                 </a>
             </nb-card-header>
             <nb-card-body>

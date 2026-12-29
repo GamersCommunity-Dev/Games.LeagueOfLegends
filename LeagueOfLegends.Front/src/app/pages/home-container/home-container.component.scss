@@ -33,7 +33,6 @@ lol-create-sheet-wall {
 
 .lol-hub__head {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
@@ -42,6 +41,23 @@ lol-create-sheet-wall {
 /* The theme spaces out the texts and the buttons of a header. */
 .lol-hub__head > * {
     margin: 0;
+}
+
+/* As tall as the title, so a header keeps the same height with or without the button. */
+.lol-hub__add[nbButton] {
+    position: relative;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    min-height: 0;
+    padding: 0;
+}
+
+/* Easier to reach with a finger, without taking more room. */
+.lol-hub__add::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem;
 }
 
 .lol-hub__row-skeletons {
