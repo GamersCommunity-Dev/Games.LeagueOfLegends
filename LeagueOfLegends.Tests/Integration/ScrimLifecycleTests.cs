@@ -71,6 +71,9 @@ public class ScrimLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(co
         await ReviewAsync(request, true, host.Captain);
 
         var match = await GetAsync(scrim, guest.Captain);
+        var card = await Consumer.SendAsync("LinkCards", "Get", new { path = $"/scrims/{scrim}" });
+        Assert.Equal("Host contre Guest", card.GetProperty("localizedTitle").GetProperty("fr").GetString());
+        Assert.Equal(Evening, card.GetProperty("date").GetProperty("at").GetDateTime());
         Assert.Equal(guest.Team, Id(match.GetProperty("summary").GetProperty("opponent")));
         Assert.True(match.GetProperty("canWithdraw").GetBoolean());
         await RefusedAsync("SCRIM_NOT_FOUND", GetAsync(hostOverlap, null));

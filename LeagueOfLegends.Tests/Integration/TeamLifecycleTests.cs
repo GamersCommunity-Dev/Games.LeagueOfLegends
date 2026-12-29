@@ -132,6 +132,12 @@ public class TeamLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(con
         Assert.Equal("captain", created.GetProperty("viewerRank").GetString());
         Assert.Equal((14, 2), Crest(created));
         Assert.Equal([team], Ids(await Consumer.SendAsync("Teams", "ListPostable", caller: captain)));
+        await Consumer.SendAsync("Teams", "Update", new { sentence = "<p>We <strong>play</strong> to win</p>" }, captain, team);
+        var card = await Consumer.SendAsync("LinkCards", "Get", new { path = $"/teams/{team}" });
+        Assert.Equal("Fellowship", card.GetProperty("title").GetString());
+        Assert.Equal("We play to win", card.GetProperty("line").GetProperty("en").GetString());
+        Assert.EndsWith("/lol-crests/14-2.webp", card.GetProperty("imageUrl").GetString(), StringComparison.Ordinal);
+        Assert.Equal(["FEL", "1 joueur"], card.GetProperty("facts").EnumerateArray().Select(f => f.EnumerateObject().Last().Value.GetString()));
 
         // Application, then roster.
         var application = Id(await Consumer.SendAsync(

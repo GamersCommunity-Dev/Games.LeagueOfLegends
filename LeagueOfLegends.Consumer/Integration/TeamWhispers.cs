@@ -1,5 +1,6 @@
 using GamersCommunity.Core.Games;
 using GamersCommunity.Core.Platform;
+using LeagueOfLegends.Consumer.Services;
 using LeagueOfLegends.Database.Context;
 using LeagueOfLegends.Database.Models;
 using Microsoft.EntityFrameworkCore;
@@ -105,11 +106,7 @@ public sealed class TeamWhispers(
         return publicId is { } id && id != Guid.Empty ? id : null;
     }
 
-    /// <summary>The front serves the crests, at the address it announces to the Platform.</summary>
-    private string? CrestUrl(Team team) =>
-        team is { CrestEmblem: { } emblem, CrestColor: { } color }
-            ? $"{registration.Value.FrontUrl.TrimEnd('/')}/lol-crests/{emblem}-{color}.webp"
-            : null;
+    private string? CrestUrl(Team team) => TeamCrests.Url(registration.Value.FrontUrl, team.CrestEmblem, team.CrestColor);
 
     internal static string KeyFor(Guid teamPublicId) => $"lol:team:{teamPublicId:D}";
 
