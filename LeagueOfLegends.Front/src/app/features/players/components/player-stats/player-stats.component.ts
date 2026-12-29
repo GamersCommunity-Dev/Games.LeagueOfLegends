@@ -6,6 +6,7 @@ import { CatalogItem } from "@features/players/models/player.model";
 import { PlayerSheet } from "@features/players/models/player-sheet.model";
 import { PlayerRank } from "@features/players/models/player-rank.model";
 import { PlayerOptions } from "@features/players/models/player-options.model";
+import { readRiotId } from "@features/players/models/riot-id.util";
 import { LaneIconComponent } from "@shared/components/lane-icon/lane-icon.component";
 import { RankEmblemComponent } from "@shared/components/rank-emblem/rank-emblem.component";
 import { gameTerm, GameTermPipe } from "@shared/pipes/game-term.pipe";
@@ -114,8 +115,7 @@ export class PlayerStatsComponent {
 
     public submit(): void {
         this.save.emit({
-            gameName: this.gameName().trim() || null,
-            tagLine: this.tagLine().trim() || null,
+            ...readRiotId(this.gameName(), this.tagLine()),
             idRegion: this.idRegion(),
             idPrimaryLane: this.idPrimaryLane(),
             secondaryLaneIds: this.secondaryLaneIds(),

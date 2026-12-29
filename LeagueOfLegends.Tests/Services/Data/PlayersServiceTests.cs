@@ -219,6 +219,37 @@ public class PlayersServiceTests
         Assert.Equal(3, context.Players.Single().IdPrimaryLane);
     }
 
+    [Theory]
+    [InlineData("0999", "0999")]
+    [InlineData("#0999", "0999")]
+    [InlineData(" # 0999 ", "0999")]
+    [InlineData("\\u20660999\\u2069", "0999")]
+    [InlineData("#euw", "EUW")]
+    public async Task Update_AcceptsTagLine_AsCopiedFromTheRiotClient(string typed, string stored)
+    {
+        await using var context = FakeDataset.CreateContext();
+        var player = await SeedPlayerAsync(context);
+
+        await new PlayersService(context, new FakeFriends(), Platform).HandleAsync(RiotIdMessage(player, "Hide on bush", typed));
+
+        Assert.Equal(stored, context.Players.Single().TagLine);
+    }
+
+    [Theory]
+    [InlineData("#")]
+    [InlineData("a")]
+    [InlineData("09#99")]
+    [InlineData("099999")]
+    [InlineData("09-9")]
+    public async Task Update_RejectsInvalidTagLine(string typed)
+    {
+        await using var context = FakeDataset.CreateContext();
+        var player = await SeedPlayerAsync(context);
+        var svc = new PlayersService(context, new FakeFriends(), Platform);
+
+        await Assert.ThrowsAsync<BadRequestException>(() => svc.HandleAsync(RiotIdMessage(player, "Hide on bush", typed)));
+    }
+
     [Fact]
     public async Task Update_RejectsDuplicateRiotIdInSameRegion()
     {
@@ -302,6 +333,16 @@ public class PlayersServiceTests
         Resource = "Players",
         Action = "Resolve",
         Data = $$"""{"platformUserPublicId":"{{PlatformPublicId}}"}""",
+    };
+
+    private static BusMessage RiotIdMessage(Player player, string gameName, string tagLine) => new()
+    {
+        Type = BusServiceTypeEnum.DATA,
+        Resource = "Players",
+        Action = "Update",
+        PublicId = player.PublicId,
+        Data = $$"""{"gameName":"{{gameName}}","tagLine":"{{tagLine}}","idRegion":4}""",
+        Caller = new CallerIdentity { Subject = KeycloakId.ToString() },
     };
 
     private static async Task<Player> SeedPlayerAsync(LeagueOfLegends.Database.Context.LeagueOfLegendsDbContext context)
