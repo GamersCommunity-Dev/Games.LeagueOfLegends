@@ -1,14 +1,25 @@
 import { Component, computed, input, output, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { isRichHtmlBlank, RichEditorComponent } from "@gamerscommunity-dev/gc-ui";
+import { TeamCrestPickerComponent } from "@features/teams/components/team-crest-picker/team-crest-picker.component";
 import { TeamCreateRequestDto } from "@features/teams/dto/team-create-request.dto";
 import { NbButtonModule, NbInputModule } from "@nebular/theme";
+import { TeamCrestComponent } from "@shared/components/team-crest/team-crest.component";
+import { TeamCrest } from "@shared/models/team-crest";
 import { GameTermPipe } from "@shared/pipes/game-term.pipe";
 
 @Component({
     standalone: true,
     selector: "lol-team-create-form",
-    imports: [FormsModule, GameTermPipe, RichEditorComponent, NbButtonModule, NbInputModule],
+    imports: [
+        FormsModule,
+        GameTermPipe,
+        RichEditorComponent,
+        NbButtonModule,
+        NbInputModule,
+        TeamCrestComponent,
+        TeamCrestPickerComponent,
+    ],
     templateUrl: "./team-create-form.component.html",
     styleUrl: "./team-create-form.component.scss",
 })
@@ -26,6 +37,7 @@ export class TeamCreateFormComponent {
 
     protected readonly entitled = signal("");
     protected readonly tag = signal("");
+    protected readonly crest = signal<TeamCrest | null>(null);
     protected readonly sentence = signal("");
 
     protected readonly tagValid = computed(() => /^([A-Za-z0-9]{2,5})?$/.test(this.tag().trim()));
@@ -44,6 +56,7 @@ export class TeamCreateFormComponent {
         this.create.emit({
             entitled: this.entitled().trim(),
             tag: tag.length > 0 ? tag : null,
+            crest: this.crest(),
             sentence: isRichHtmlBlank(this.sentence()) ? null : this.sentence(),
         });
     }

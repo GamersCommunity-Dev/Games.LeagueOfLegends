@@ -1,4 +1,7 @@
 <div class="scrim-team__head">
+    @if (team().crest; as crest) {
+        <lol-team-crest [crest]="crest" [size]="48" />
+    }
     @if (team().averageTier; as tier) {
         <lol-rank-emblem [tier]="tier" />
     }

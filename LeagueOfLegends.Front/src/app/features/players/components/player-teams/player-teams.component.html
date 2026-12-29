@@ -14,7 +14,9 @@
     <ul class="player-teams">
         @for (team of items(); track team.publicId) {
             <li class="player-teams__card">
-                @if (team.tag) {
+                @if (team.crest; as crest) {
+                    <lol-team-crest [crest]="crest" [size]="44" />
+                } @else if (team.tag) {
                     <span class="player-teams__tag">{{ team.tag }}</span>
                 }
                 <div class="player-teams__body">

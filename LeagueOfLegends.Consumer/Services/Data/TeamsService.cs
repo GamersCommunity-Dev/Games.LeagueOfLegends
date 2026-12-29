@@ -85,6 +85,8 @@ public class TeamsService(
                 t.Entitled,
                 t.Discriminator,
                 t.Tag,
+                t.CrestEmblem,
+                t.CrestColor,
                 t.Sentence,
                 t.LayoutJson,
                 RegionCode = t.IdRegionNavigation != null ? t.IdRegionNavigation.Code : null,
@@ -116,6 +118,9 @@ public class TeamsService(
             Entitled = team.Entitled,
             Discriminator = team.Discriminator,
             Tag = team.Tag,
+            Crest = team.CrestEmblem != null && team.CrestColor != null
+                ? new TeamCrestDto { Emblem = team.CrestEmblem.Value, Color = team.CrestColor.Value }
+                : null,
             Sentence = team.Sentence,
             LayoutJson = FilterPages(team.LayoutJson, standing?.Rank),
             RegionCode = team.RegionCode,
@@ -287,6 +292,9 @@ public class TeamsService(
                 Entitled = t.Entitled,
                 Discriminator = t.Discriminator,
                 Tag = t.Tag,
+                Crest = t.CrestEmblem != null && t.CrestColor != null
+                    ? new TeamCrestDto { Emblem = t.CrestEmblem.Value, Color = t.CrestColor.Value }
+                    : null,
                 Sentence = t.Sentence,
                 RegionCode = t.IdRegionNavigation != null ? t.IdRegionNavigation.Code : null,
                 CreationDate = t.CreationDate,
@@ -328,6 +336,9 @@ public class TeamsService(
                 Entitled = m.IdTeamNavigation.Entitled,
                 Discriminator = m.IdTeamNavigation.Discriminator,
                 Tag = m.IdTeamNavigation.Tag,
+                Crest = m.IdTeamNavigation.CrestEmblem != null && m.IdTeamNavigation.CrestColor != null
+                    ? new TeamCrestDto { Emblem = m.IdTeamNavigation.CrestEmblem.Value, Color = m.IdTeamNavigation.CrestColor.Value }
+                    : null,
                 RegionCode = m.IdTeamNavigation.IdRegionNavigation != null
                     ? m.IdTeamNavigation.IdRegionNavigation.Code
                     : null,
@@ -374,6 +385,7 @@ public class TeamsService(
         var entitled = (request.Entitled ?? "").Trim();
         if (entitled.Length is < 3 or > 50)
             throw new BadRequestException("VALIDATION", "Team name must be between 3 and 50 characters");
+        TeamCrests.EnsureAllowed(request.Crest);
 
         var now = DateTime.UtcNow;
         var team = new Team
@@ -382,6 +394,8 @@ public class TeamsService(
             Entitled = entitled,
             Discriminator = await AllocateDiscriminatorAsync(entitled, ct),
             Tag = NormalizeTag(request.Tag),
+            CrestEmblem = request.Crest?.Emblem,
+            CrestColor = request.Crest?.Color,
             Sentence = NormalizeSentence(request.Sentence),
             IdCaptain = caller.Id,
             IdRegion = caller.IdRegion,
@@ -427,6 +441,13 @@ public class TeamsService(
             team.Sentence = NormalizeSentence(request.Sentence);
         if (sent.Contains(nameof(TeamUpdateRequest.Tag)))
             team.Tag = NormalizeTag(request.Tag);
+        if (sent.Contains(nameof(TeamUpdateRequest.Crest)))
+        {
+            TeamCrests.EnsureAllowed(request.Crest);
+            team.CrestEmblem = request.Crest?.Emblem;
+            team.CrestColor = request.Crest?.Color;
+        }
+
         if (sent.Contains(nameof(TeamUpdateRequest.Entitled)))
             await RenameAsync(team, request.Entitled, ct);
 

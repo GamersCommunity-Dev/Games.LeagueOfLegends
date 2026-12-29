@@ -1,4 +1,5 @@
 import { LfgAdDto } from "@gamerscommunity-dev/gc-widgets";
+import { TeamCrest } from "@shared/models/team-crest";
 
 export interface LfgMessageDto extends LfgAdDto {
     regionCode?: string | null;
@@ -7,4 +8,5 @@ export interface LfgMessageDto extends LfgAdDto {
     teamName?: string | null;
     teamDiscriminator?: string | null;
     teamTag?: string | null;
+    teamCrest?: TeamCrest | null;
 }

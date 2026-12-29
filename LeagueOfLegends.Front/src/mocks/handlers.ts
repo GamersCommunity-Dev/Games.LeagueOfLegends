@@ -118,6 +118,7 @@ function teamSummary(team: TeamSheetDto): TeamSummaryDto {
         entitled: team.entitled,
         discriminator: team.discriminator,
         tag: team.tag,
+        crest: team.crest,
         sentence: team.sentence,
         regionCode: team.regionCode,
         creationDate: team.creationDate,
@@ -238,6 +239,7 @@ export const handlers = [
                     entitled: team.entitled,
                     discriminator: team.discriminator,
                     tag: team.tag,
+                    crest: team.crest,
                     regionCode: team.regionCode,
                     rank: member.rank,
                     laneCode: member.laneCode,
@@ -285,6 +287,7 @@ export const handlers = [
             entitled: body.entitled,
             discriminator: String(Math.floor(1000 + Math.random() * 9000)),
             tag: body.tag ?? null,
+            crest: body.crest ?? null,
             sentence: body.sentence ?? null,
             layoutJson: null,
             regionCode: player.region?.code ?? null,
@@ -326,6 +329,7 @@ export const handlers = [
                       ...team,
                       entitled: body.entitled !== undefined ? body.entitled : team.entitled,
                       tag: body.tag !== undefined ? body.tag : team.tag,
+                      crest: body.crest !== undefined ? body.crest : team.crest,
                       sentence: body.sentence !== undefined ? body.sentence : team.sentence,
                       layoutJson: body.layoutJson !== undefined ? body.layoutJson : team.layoutJson,
                   }
@@ -663,6 +667,7 @@ export const handlers = [
                       teamName: team.entitled,
                       teamDiscriminator: team.discriminator,
                       teamTag: team.tag,
+                      teamCrest: team.crest,
                   }
                 : {}),
         };

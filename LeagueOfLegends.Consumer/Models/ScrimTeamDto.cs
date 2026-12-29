@@ -13,6 +13,8 @@ public class ScrimTeamDto
 
     public string? Tag { get; set; }
 
+    public TeamCrestDto? Crest { get; set; }
+
     public string? RegionCode { get; set; }
 
     /// <summary>

@@ -68,6 +68,7 @@ function teamAd(opts: {
         teamName: opts.team.entitled,
         teamDiscriminator: opts.team.discriminator,
         teamTag: opts.team.tag,
+        teamCrest: opts.team.crest,
     };
 }
 

@@ -6,6 +6,7 @@ public sealed class PlayerTeamDto
     public string Entitled { get; init; } = "";
     public string Discriminator { get; init; } = "";
     public string? Tag { get; init; }
+    public TeamCrestDto? Crest { get; init; }
     public string? RegionCode { get; init; }
     public string Rank { get; init; } = "";
     public string? LaneCode { get; init; }

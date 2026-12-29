@@ -429,9 +429,13 @@
                                 [attr.aria-label]="team.handleLabel()"
                             ></a>
                             <div class="search-hit__head">
-                                <span class="search-hit__mark" aria-hidden="true">
-                                    {{ team.tag || team.entitled.charAt(0) }}
-                                </span>
+                                @if (team.crest; as crest) {
+                                    <lol-team-crest [crest]="crest" [size]="44" />
+                                } @else {
+                                    <span class="search-hit__mark" aria-hidden="true">
+                                        {{ team.tag || team.entitled.charAt(0) }}
+                                    </span>
+                                }
                                 <span class="search-hit__who">
                                     <span class="search-hit__name gc-display">{{ team.handleLabel() }}</span>
                                 </span>

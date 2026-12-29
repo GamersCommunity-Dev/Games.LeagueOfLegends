@@ -50,6 +50,15 @@
         </div>
 
         <div class="team-create__field">
+            <span class="team-create__label">
+                <span i18n="@@lol.team.crest.title">Crest</span>
+                &ngsp;
+                <span class="team-create__optional" i18n="@@lol.team.form.optional">(optional)</span>
+            </span>
+            <lol-team-crest-picker [(crest)]="crest" />
+        </div>
+
+        <div class="team-create__field">
             <label for="team-sentence">
                 <span i18n="@@lol.team.form.sentence">Catchphrase</span>
                 &ngsp;
@@ -67,6 +76,9 @@
 
     <aside class="team-create__side">
         <div class="team-create__preview">
+            @if (crest(); as picked) {
+                <lol-team-crest [crest]="picked" [size]="112" />
+            }
             @if (tag().trim(); as label) {
                 <span class="team-create__previewTag">{{ label }}</span>
             }

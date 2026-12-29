@@ -1,18 +1,21 @@
+using GamersCommunity.Core.Games;
 using GamersCommunity.Core.Platform;
 using LeagueOfLegends.Database.Context;
 using LeagueOfLegends.Database.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Serilog;
 
 namespace LeagueOfLegends.Consumer.Integration;
 
 /// <summary>
 /// Keeps the Platform Whispers team channel aligned with the roster: created with the team,
-/// members follow join/leave, and the title follows the handle.
+/// members follow join/leave, and the title and the picture follow the handle and the crest.
 /// </summary>
 public sealed class TeamWhispers(
     LeagueOfLegendsDbContext context,
     IPlatformConversationsClient conversations,
+    IOptions<GameRegistrationSettings> registration,
     ILogger logger) : ITeamWhispers
 {
     public async Task OnCreatedAsync(Team team, int founderPlayerId, CancellationToken ct) =>
@@ -32,7 +35,7 @@ public sealed class TeamWhispers(
             await conversations.EnsureGuildChannelAsync(
                 KeyFor(team.PublicId),
                 ChannelTitle(team),
-                pictureUrl: null,
+                CrestUrl(team),
                 owner.Value,
                 ct);
         });
@@ -81,7 +84,7 @@ public sealed class TeamWhispers(
         await conversations.EnsureGuildChannelAsync(
             key,
             ChannelTitle(team),
-            pictureUrl: null,
+            CrestUrl(team),
             owner.Value,
             ct);
 
@@ -101,6 +104,12 @@ public sealed class TeamWhispers(
 
         return publicId is { } id && id != Guid.Empty ? id : null;
     }
+
+    /// <summary>The front serves the crests, at the address it announces to the Platform.</summary>
+    private string? CrestUrl(Team team) =>
+        team is { CrestEmblem: { } emblem, CrestColor: { } color }
+            ? $"{registration.Value.FrontUrl.TrimEnd('/')}/lol-crests/{emblem}-{color}.webp"
+            : null;
 
     internal static string KeyFor(Guid teamPublicId) => $"lol:team:{teamPublicId:D}";
 

@@ -9,6 +9,9 @@
     </div>
 
     <div class="team-hero__identity">
+        @if (sheet.crest; as crest) {
+            <lol-team-crest [crest]="crest" [size]="84" />
+        }
         @if (sheet.tag) {
             <span class="team-hero__tag">{{ sheet.tag }}</span>
         }

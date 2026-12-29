@@ -82,6 +82,7 @@ function teamDto(team: string): ScrimTeamDto {
         entitled: sheet.entitled,
         discriminator: sheet.discriminator,
         tag: sheet.tag,
+        crest: sheet.crest,
         regionCode: sheet.regionCode,
         // Mock rosters stay within a tier or so: anybody in the middle tells the average.
         averageTier: mains[Math.floor(mains.length / 2)]?.solo?.tier ?? null,

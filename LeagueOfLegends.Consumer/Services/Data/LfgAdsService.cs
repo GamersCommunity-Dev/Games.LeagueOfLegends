@@ -95,6 +95,9 @@ public class LfgAdsService(
             TeamName = ad.IdTeamNavigation != null ? ad.IdTeamNavigation.Entitled : null,
             TeamDiscriminator = ad.IdTeamNavigation != null ? ad.IdTeamNavigation.Discriminator : null,
             TeamTag = ad.IdTeamNavigation != null ? ad.IdTeamNavigation.Tag : null,
+            TeamCrest = ad.IdTeamNavigation != null && ad.IdTeamNavigation.CrestEmblem != null && ad.IdTeamNavigation.CrestColor != null
+                ? new TeamCrestDto { Emblem = ad.IdTeamNavigation.CrestEmblem.Value, Color = ad.IdTeamNavigation.CrestColor.Value }
+                : null,
         });
 
     private async Task<List<LfgAdSummaryDto>> ListRecentAsync(BusMessage message, CancellationToken ct)
@@ -377,6 +380,7 @@ public class LfgAdsService(
                     TeamName = dto.TeamName,
                     TeamDiscriminator = dto.TeamDiscriminator,
                     TeamTag = dto.TeamTag,
+                    TeamCrest = dto.TeamCrest,
                     CreationDate = dto.CreationDate,
                     ExpiresAt = dto.ExpiresAt,
                 },

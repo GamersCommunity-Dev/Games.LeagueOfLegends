@@ -23,4 +23,5 @@ public sealed class LfgAdSummaryDto
     public string? TeamName { get; init; }
     public string? TeamDiscriminator { get; init; }
     public string? TeamTag { get; init; }
+    public TeamCrestDto? TeamCrest { get; init; }
 }

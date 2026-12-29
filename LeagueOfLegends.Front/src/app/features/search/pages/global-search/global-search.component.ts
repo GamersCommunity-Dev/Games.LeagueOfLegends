@@ -23,6 +23,7 @@ import {
 } from "@nebular/theme";
 import { LaneIconComponent } from "@shared/components/lane-icon/lane-icon.component";
 import { RankEmblemComponent } from "@shared/components/rank-emblem/rank-emblem.component";
+import { TeamCrestComponent } from "@shared/components/team-crest/team-crest.component";
 import { GameTermPipe } from "@shared/pipes/game-term.pipe";
 import { ResourceUtils } from "@shared/utils/resource.utils";
 import { firstValueFrom } from "rxjs";
@@ -71,6 +72,7 @@ function readTier(value: string | null): string | null {
         LaneIconComponent,
         RankEmblemComponent,
         SkeletonComponent,
+        TeamCrestComponent,
     ],
     providers: [GlobalSearchStore],
     templateUrl: "./global-search.component.html",

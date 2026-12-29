@@ -2,12 +2,13 @@ import { DatePipe } from "@angular/common";
 import { Component, input, model } from "@angular/core";
 import { TeamSheet } from "@features/teams/models/team-sheet.model";
 import { NbButtonModule, NbIconModule } from "@nebular/theme";
+import { TeamCrestComponent } from "@shared/components/team-crest/team-crest.component";
 import { GameTermPipe } from "@shared/pipes/game-term.pipe";
 
 @Component({
     standalone: true,
     selector: "lol-team-hero",
-    imports: [DatePipe, GameTermPipe, NbButtonModule, NbIconModule],
+    imports: [DatePipe, GameTermPipe, NbButtonModule, NbIconModule, TeamCrestComponent],
     templateUrl: "./team-hero.component.html",
     styleUrl: "./team-hero.component.scss",
 })

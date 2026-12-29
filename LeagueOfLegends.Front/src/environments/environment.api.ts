@@ -4,6 +4,7 @@ export const environment: Environment = {
     production: false,
     apiUrl: "http://localhost:8083/api",
     useMocks: false,
+    assetsUrl: "http://localhost:4202",
     assetsBaseUrl: "https://host.bariserv.net/GamersCommunity",
     hubUrl: "http://localhost:5000/hubs/lfg?game=leagueoflegends",
 };

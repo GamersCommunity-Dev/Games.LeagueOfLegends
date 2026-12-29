@@ -34,7 +34,22 @@ describe("TeamCreateFormComponent", () => {
     it("only needs a name", () => {
         fill("  Night Shift ").click();
 
-        expect(created).toEqual([{ entitled: "Night Shift", tag: null, sentence: null }]);
+        expect(created).toEqual([{ entitled: "Night Shift", tag: null, sentence: null, crest: null }]);
+    });
+
+    it("sends the picked crest", () => {
+        const submit = fill("Night Shift");
+        const picker = element.querySelector("lol-team-crest-picker")!;
+        const pick = (group: string, index: number): void => {
+            picker.querySelectorAll<HTMLButtonElement>(`${group} .crest-picker__choice`)[index]!.click();
+            fixture.detectChanges();
+        };
+
+        pick(".crest-picker__emblems", 2);
+        pick(".crest-picker__colors", 3);
+        submit.click();
+
+        expect(created[0]!.crest).toEqual({ emblem: 3, color: 4 });
     });
 
     it("refuses the names and tags the server would refuse", () => {

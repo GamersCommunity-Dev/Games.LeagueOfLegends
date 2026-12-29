@@ -811,6 +811,12 @@ namespace LeagueOfLegends.Database.Migrations
                         .HasColumnType("datetime")
                         .HasDefaultValueSql("(getdate())");
 
+                    b.Property<int?>("CrestColor")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CrestEmblem")
+                        .HasColumnType("int");
+
                     b.Property<string>("Discriminator")
                         .IsRequired()
                         .HasMaxLength(4)

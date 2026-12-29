@@ -47,6 +47,14 @@
                 "subtitle": " Name your team, and it is ready to welcome its first players. ",
                 "title": "Found a team"
             },
+            "crest": {
+                "color": "Colours {$number}",
+                "colors": "Colours",
+                "emblem": "Logo {$number}",
+                "emblems": "Logo",
+                "remove": "Remove the crest",
+                "title": "Crest"
+            },
             "directory": {
                 "found": "Found a team",
                 "loginToFound": "Log in to found a team",

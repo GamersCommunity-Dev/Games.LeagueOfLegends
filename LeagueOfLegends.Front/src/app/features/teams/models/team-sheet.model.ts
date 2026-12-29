@@ -1,5 +1,6 @@
 import { TeamSheetDto } from "@features/teams/dto/team-sheet.dto";
 import { TEAM_RANK_CAPTAIN, TEAM_RANK_COACH, TEAM_RANK_MANAGER, TeamMember, teamRankWeight } from "./team.model";
+import { TeamCrest } from "@shared/models/team-crest";
 
 export class TeamSheet {
     public constructor(
@@ -7,6 +8,7 @@ export class TeamSheet {
         public entitled: string,
         public discriminator: string,
         public tag: string | null,
+        public crest: TeamCrest | null,
         public sentence: string | null,
         public layoutJson: string | null,
         public regionCode: string | null,
@@ -26,6 +28,7 @@ export class TeamSheet {
             dto.entitled,
             dto.discriminator,
             dto.tag ?? null,
+            dto.crest ?? null,
             dto.sentence ?? null,
             dto.layoutJson ?? null,
             dto.regionCode ?? null,

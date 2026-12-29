@@ -1,12 +1,13 @@
 import { Component, input } from "@angular/core";
 import { EntityRowComponent } from "@gamerscommunity-dev/gc-ui";
 import { TeamSummary } from "@features/teams/models/team-summary.model";
+import { TeamCrestComponent } from "@shared/components/team-crest/team-crest.component";
 import { gameTerm } from "@shared/pipes/game-term.pipe";
 
 @Component({
     standalone: true,
     selector: "lol-home-latest-teams",
-    imports: [EntityRowComponent],
+    imports: [EntityRowComponent, TeamCrestComponent],
     templateUrl: "./home-latest-teams.component.html",
     styleUrl: "./home-latest-teams.component.scss",
 })

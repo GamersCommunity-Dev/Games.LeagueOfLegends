@@ -35,6 +35,7 @@ echo ghp_xxx | docker login ghcr.io -u YOUR_USER --password-stdin
 ```bash
 cd LeagueOfLegends.Front
 npm install
+npm run crests # team crests, kept out of git
 npm start
 ```
 

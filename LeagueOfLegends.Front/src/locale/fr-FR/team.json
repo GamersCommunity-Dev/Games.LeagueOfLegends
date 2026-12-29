@@ -47,6 +47,14 @@
                 "subtitle": "Nommez votre équipe, et elle est prête à accueillir ses premiers joueurs.",
                 "title": "Fonder une équipe"
             },
+            "crest": {
+                "color": "Couleurs {$number}",
+                "colors": "Couleurs",
+                "emblem": "Logo {$number}",
+                "emblems": "Logo",
+                "remove": "Retirer le blason",
+                "title": "Blason"
+            },
             "directory": {
                 "found": "Fonder une équipe",
                 "loginToFound": "Connectez-vous pour fonder une équipe",

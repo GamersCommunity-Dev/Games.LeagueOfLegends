@@ -4,5 +4,6 @@ public sealed class TeamCreateRequest
 {
     public string Entitled { get; init; } = "";
     public string? Tag { get; init; }
+    public TeamCrestDto? Crest { get; init; }
     public string? Sentence { get; init; }
 }

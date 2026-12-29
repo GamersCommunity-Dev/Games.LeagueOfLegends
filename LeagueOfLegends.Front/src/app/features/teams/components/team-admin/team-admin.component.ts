@@ -1,14 +1,16 @@
 import { Component, computed, effect, input, output, signal, untracked } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { isRichHtmlBlank, RichEditorComponent } from "@gamerscommunity-dev/gc-ui";
+import { TeamCrestPickerComponent } from "@features/teams/components/team-crest-picker/team-crest-picker.component";
 import { TeamUpdateRequestDto } from "@features/teams/dto/team-update-request.dto";
 import { TeamSheet } from "@features/teams/models/team-sheet.model";
 import { NbButtonModule, NbCardModule, NbInputModule } from "@nebular/theme";
+import { sameCrest, TeamCrest } from "@shared/models/team-crest";
 
 @Component({
     standalone: true,
     selector: "lol-team-admin",
-    imports: [FormsModule, RichEditorComponent, NbButtonModule, NbCardModule, NbInputModule],
+    imports: [FormsModule, RichEditorComponent, NbButtonModule, NbCardModule, NbInputModule, TeamCrestPickerComponent],
     templateUrl: "./team-admin.component.html",
     styleUrl: "./team-admin.component.scss",
 })
@@ -23,6 +25,7 @@ export class TeamAdminComponent {
 
     protected readonly entitled = signal("");
     protected readonly tag = signal("");
+    protected readonly crest = signal<TeamCrest | null>(null);
     protected readonly sentence = signal("");
     protected readonly sentencePlaceholder = $localize`:@@lol.team.form.sentencePlaceholder:Team catchphrase…`;
 
@@ -52,6 +55,10 @@ export class TeamAdminComponent {
             request.tag = nextTag;
         }
 
+        if (!sameCrest(this.crest(), sheet.crest)) {
+            request.crest = this.crest();
+        }
+
         const sentence = isRichHtmlBlank(this.sentence()) ? null : this.sentence();
         if (sentence !== sheet.sentence) {
             request.sentence = sentence;
@@ -66,6 +73,7 @@ export class TeamAdminComponent {
             untracked(() => {
                 this.entitled.set(sheet.entitled);
                 this.tag.set(sheet.tag ?? "");
+                this.crest.set(sheet.crest);
                 this.sentence.set(sheet.sentence ?? "");
             });
         });

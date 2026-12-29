@@ -42,6 +42,7 @@ public class Program
                 services.AddMessageRules(
                     context.Configuration,
                     "leagueoflegends.com", "riotgames.com", "op.gg", "u.gg", "dpm.lol", "leagueofgraphs.com");
+                services.Configure<GameRegistrationSettings>(context.Configuration.GetSection(GameRegistrationSettings.SectionName));
                 services.AddScoped<ITeamWhispers, TeamWhispers>();
                 services.AddScoped<ITeamNotifications, TeamNotifications>();
                 services.AddScoped<IScrimNotifications, ScrimNotifications>();

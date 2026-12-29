@@ -120,6 +120,8 @@ test("A player founds a team from the home page, then saves its settings", async
 
     await page.getByRole("link", { name: "Found a team" }).click();
     await page.getByLabel("Team name").fill("Reborn Five");
+    await page.getByRole("button", { name: "Logo 14", exact: true }).click();
+    await page.getByRole("button", { name: "Colours 2", exact: true }).click();
     await page.getByRole("button", { name: "Found the team" }).click();
     await page.getByRole("heading", { name: /^Reborn Five#/ }).waitFor();
     await page.getByText("Your team is founded").waitFor();

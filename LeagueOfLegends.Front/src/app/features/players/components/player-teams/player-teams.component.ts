@@ -7,13 +7,14 @@ import { PlayerTeam } from "@features/teams/models/player-team.model";
 import { TeamsService } from "@features/teams/services/teams.service";
 import { NbIconModule } from "@nebular/theme";
 import { LaneIconComponent } from "@shared/components/lane-icon/lane-icon.component";
+import { TeamCrestComponent } from "@shared/components/team-crest/team-crest.component";
 import { GameTermPipe } from "@shared/pipes/game-term.pipe";
 import { firstValueFrom } from "rxjs";
 
 @Component({
     standalone: true,
     selector: "lol-player-teams",
-    imports: [RouterLink, GameTermPipe, LaneIconComponent, NbIconModule, SkeletonComponent],
+    imports: [RouterLink, GameTermPipe, LaneIconComponent, NbIconModule, SkeletonComponent, TeamCrestComponent],
     templateUrl: "./player-teams.component.html",
     styleUrl: "./player-teams.component.scss",
 })

@@ -1,3 +1,4 @@
+import { TeamCrest } from "@shared/models/team-crest";
 import { TeamMemberDto } from "./team-member.dto";
 
 export interface TeamSheetDto {
@@ -5,6 +6,7 @@ export interface TeamSheetDto {
     entitled: string;
     discriminator: string;
     tag?: string | null;
+    crest?: TeamCrest | null;
     sentence?: string | null;
     layoutJson?: string | null;
     regionCode?: string | null;

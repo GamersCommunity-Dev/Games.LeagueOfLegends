@@ -1,4 +1,5 @@
 import { TeamSummaryDto } from "@features/teams/dto/team-summary.dto";
+import { TeamCrest } from "@shared/models/team-crest";
 
 export class TeamSummary {
     public constructor(
@@ -6,6 +7,7 @@ export class TeamSummary {
         public entitled: string,
         public discriminator: string,
         public tag: string | null,
+        public crest: TeamCrest | null,
         public sentence: string | null,
         public regionCode: string | null,
         public creationDate: Date,
@@ -19,6 +21,7 @@ export class TeamSummary {
             dto.entitled,
             dto.discriminator,
             dto.tag ?? null,
+            dto.crest ?? null,
             dto.sentence ?? null,
             dto.regionCode ?? null,
             new Date(dto.creationDate),
