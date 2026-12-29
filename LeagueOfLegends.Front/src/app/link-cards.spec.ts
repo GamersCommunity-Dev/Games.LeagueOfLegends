@@ -22,6 +22,10 @@ describe("linkCards", () => {
         return runInInjectionContext(injector, () => linkCards.match(path)!.load());
     }
 
+    function member(rank: string, rosterKind: string | null, tier: string | null): object {
+        return { rank, rosterKind, joinedAt: "2026-10-12T00:00:00Z", solo: tier ? { tier } : null };
+    }
+
     it("knows the sheets, not the other pages", () => {
         expect(linkCards.match(`/teams/${ID}`)?.type).toBe("Team");
         expect(linkCards.match(`/players/${ID}`)?.type).toBe("Player sheet");
@@ -30,7 +34,7 @@ describe("linkCards", () => {
         expect(linkCards.match(`/teams/${ID}/other`)).toBeNull();
     });
 
-    it("sums up a team with its logo and its presentation as plain text", async () => {
+    it("sums up a team with its logo and the style of its presentation", async () => {
         const card = load(`/teams/${ID}`);
         http.expectOne(`${API}/Teams/${ID}`).flush({
             publicId: ID,
@@ -42,13 +46,36 @@ describe("linkCards", () => {
             creationDate: "2026-10-12T00:00:00Z",
             memberCount: 6,
             playerSlotCount: 5,
-            members: [],
+            // The substitute and the coach do not count, nor does the unranked player.
+            members: [
+                member("captain", "main", "gold"),
+                member("player", "main", "emerald"),
+                member("player", "main", null),
+                member("player", "sub", "iron"),
+                member("coach", null, "challenger"),
+            ],
         });
 
         const { title, suffix, line, facts, visual } = await card;
-        expect([title, suffix, line]).toEqual(["Night Shift", "#0001", "Flex & Clash"]);
-        expect(facts).toEqual(["NS", "5 players"]);
+        expect([title, suffix]).toEqual(["Night Shift", "#0001"]);
+        expect(line).toEqual([{ text: "Flex " }, { text: "&", bold: true }, { text: " Clash" }]);
+        expect(facts).toEqual(["Average rank Platinum", "NS", "5 players"]);
         expect(visual.kind === "image" && visual.url).toContain("/lol-crests/4-2.webp");
+    });
+
+    it("shows both ranks of a player", async () => {
+        const card = load(`/players/${ID}`);
+        http.expectOne(`${API}/Players/${ID}`).flush({
+            publicId: ID,
+            nickname: "Nyxara",
+            discriminator: "0001",
+            avatarUrl: "",
+            creationDate: "2026-10-12T00:00:00Z",
+            solo: { tier: "master", lp: 310 },
+            flex: { tier: "diamond", division: "1", lp: 42 },
+        });
+
+        expect((await card).facts).toEqual(["Solo Master", "Flex Diamond I"]);
     });
 
     it("sums up a scrim with the level of its host", async () => {

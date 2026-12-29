@@ -1,12 +1,15 @@
 {
     "lol": {
         "card": {
+            "averageRank": "Rang moyen {$rank}",
+            "flex": "Flex {$rank}",
             "player": "Fiche de joueur",
             "players": {
                 "many": "{$count} joueurs",
                 "one": "1 joueur"
             },
             "scrim": "Scrim",
+            "solo": "Solo {$rank}",
             "team": "Équipe"
         }
     }
