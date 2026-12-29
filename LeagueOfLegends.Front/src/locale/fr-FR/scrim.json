@@ -16,15 +16,24 @@
             "back": "Retour aux scrims",
             "board": {
                 "allRegions": "Toutes les régions",
+                "anyMaxTier": "Sans maximum",
+                "anyMinTier": "Sans minimum",
                 "failed": "Les scrims n'ont pas pu être chargés. Réessayez dans un instant.",
+                "from": "Entre",
                 "leadersOnly": "Le capitaine et le manager d'une équipe proposent ses scrims et demandent des matchs aux autres équipes.",
+                "maxTier": "Rang max.",
+                "minTier": "Rang min.",
                 "mine": "Scrims de mes équipes",
+                "noMatch": "Aucun scrim ne correspond à ces critères.",
                 "noneMine": "Vos équipes n'ont aucun scrim prévu.",
                 "noneOpen": "Aucune équipe ne cherche d'adversaire pour le moment.",
                 "open": "Équipes qui cherchent un adversaire",
                 "propose": "Proposer un scrim",
                 "region": "Région",
-                "title": "Scrims"
+                "subtitle": " Trouvez une équipe de votre niveau à affronter, aux heures qui vous conviennent. ",
+                "tabsLabel": "Scrims affichés",
+                "title": "Scrims",
+                "to": "et"
             },
             "cancel": {
                 "confirm": "Annuler le scrim",

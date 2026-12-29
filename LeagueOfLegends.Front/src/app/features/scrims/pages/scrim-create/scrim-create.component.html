@@ -1,0 +1,23 @@
+<section class="scrim-create gc-enter">
+    <nb-card>
+        <nb-card-header>
+            <h1 class="scrim-create__title gc-display" i18n="@@lol.scrim.board.propose">Propose a scrim</h1>
+        </nb-card-header>
+        <nb-card-body>
+            @if (pending()) {
+                <gc-skeleton-text [lines]="5" />
+            } @else if (teams.hasValue() && teams.value().length > 0) {
+                <lol-scrim-form
+                    [teams]="teams.value()"
+                    [saving]="saving()"
+                    [errorCode]="errorCode()"
+                    (propose)="onPropose($event)"
+                />
+            } @else {
+                <p class="scrim-create__text" i18n="@@lol.scrim.board.leadersOnly">
+                    The captain and the manager of a team propose its scrims, and ask the other teams for a match.
+                </p>
+            }
+        </nb-card-body>
+    </nb-card>
+</section>

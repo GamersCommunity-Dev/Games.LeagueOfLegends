@@ -1,76 +1,210 @@
-<section class="scrim-board gc-enter">
-    <h1 class="scrim-board__title gc-display" i18n="@@lol.scrim.board.title">Scrims</h1>
+<section class="search gc-enter">
+    <nb-card>
+        <nb-card-header class="search__header">
+            <div>
+                <h1 class="search__title gc-display" i18n="@@lol.scrim.board.title">Scrims</h1>
+                <p class="search__subtitle" i18n="@@lol.scrim.board.subtitle">
+                    Find a team of your level to play against, at the hours that suit you.
+                </p>
+            </div>
+            <a nbButton status="primary" [routerLink]="proposeLink">
+                <nb-icon icon="plus-outline" />
+                <span i18n="@@lol.scrim.board.propose">Propose a scrim</span>
+            </a>
+        </nb-card-header>
 
-    <div class="scrim-board__layout">
-        <div class="scrim-board__main">
+        <nb-card-body>
             @if (membership.playerPublicId()) {
-                <nb-card>
-                    <nb-card-header i18n="@@lol.scrim.board.mine">Scrims of my teams</nb-card-header>
-                    <nb-card-body>
-                        @if (minePending()) {
-                            <gc-skeleton-text [lines]="3" />
-                        } @else {
-                            <lol-scrim-list
-                                [scrims]="mine.hasValue() ? mine.value().scrims : []"
-                                [emptyMessage]="noneMine"
-                            />
+                <nav class="search__tabs" [attr.aria-label]="tabsLabel">
+                    <button
+                        class="search__tab"
+                        nbButton
+                        size="small"
+                        [status]="scope() === 'open' ? 'primary' : 'basic'"
+                        [ghost]="scope() !== 'open'"
+                        (click)="setScope('open')"
+                    >
+                        <nb-icon icon="search-outline" />
+                        <span i18n="@@lol.scrim.board.open">Teams looking for an opponent</span>
+                    </button>
+                    <button
+                        class="search__tab"
+                        nbButton
+                        size="small"
+                        [status]="scope() === 'mine' ? 'primary' : 'basic'"
+                        [ghost]="scope() !== 'mine'"
+                        (click)="setScope('mine')"
+                    >
+                        <nb-icon icon="people-outline" />
+                        <span i18n="@@lol.scrim.board.mine">Scrims of my teams</span>
+                        @if (mineCount() > 0) {
+                            <span class="scrim-board__count">{{ mineCount() }}</span>
                         }
-                    </nb-card-body>
-                </nb-card>
+                    </button>
+                </nav>
             }
 
-            <nb-card>
-                <nb-card-header class="scrim-board__head">
-                    <span i18n="@@lol.scrim.board.open">Teams looking for an opponent</span>
-                    @if (regions().length > 1) {
-                        <nb-select
-                            size="small"
-                            aria-label="Region"
-                            i18n-aria-label="@@lol.scrim.board.region"
-                            [ngModel]="region()"
-                            (ngModelChange)="region.set($event)"
-                        >
-                            <nb-option value="">
-                                <span i18n="@@lol.scrim.board.allRegions">All regions</span>
-                            </nb-option>
-                            @for (code of regions(); track code) {
-                                <nb-option [value]="code">{{ code | gameTerm }}</nb-option>
+            @if (scope() === "open") {
+                <div class="search__filters">
+                    <div class="search__row">
+                        <nb-form-field class="search__field" [class.search__field--set]="criteria().region !== null">
+                            <nb-icon nbPrefix icon="globe-2-outline" />
+                            @if (options.hasValue()) {
+                                <nb-select
+                                    fullWidth
+                                    size="small"
+                                    i18n-placeholder="@@lol.scrim.board.region"
+                                    placeholder="Region"
+                                    [ngModel]="criteria().region"
+                                    (ngModelChange)="setRegion($event)"
+                                >
+                                    <nb-option [value]="null" i18n="@@lol.scrim.board.allRegions">
+                                        All regions
+                                    </nb-option>
+                                    @for (region of options.value().regions; track region.id) {
+                                        <nb-option [value]="region.code">{{ region.code | gameTerm }}</nb-option>
+                                    }
+                                </nb-select>
+                            } @else {
+                                <nb-select
+                                    fullWidth
+                                    size="small"
+                                    disabled
+                                    i18n-placeholder="@@lol.scrim.board.region"
+                                    placeholder="Region"
+                                />
                             }
-                        </nb-select>
-                    }
-                </nb-card-header>
-                <nb-card-body>
-                    @if (openPending()) {
-                        <gc-skeleton-text [lines]="6" />
-                    } @else if (open.status() === "error") {
-                        <p class="scrim-board__text" i18n="@@lol.scrim.board.failed">
-                            The scrims could not be loaded. Try again in a moment.
-                        </p>
-                    } @else {
-                        <lol-scrim-list [scrims]="shown()" [emptyMessage]="noneOpen" />
-                    }
-                </nb-card-body>
-            </nb-card>
-        </div>
+                        </nb-form-field>
 
-        <nb-card class="scrim-board__side">
-            <nb-card-header i18n="@@lol.scrim.board.propose">Propose a scrim</nb-card-header>
-            <nb-card-body>
-                @if (minePending() && membership.playerPublicId()) {
-                    <gc-skeleton-text [lines]="5" />
-                } @else if (mine.hasValue() && mine.value().teams.length > 0) {
-                    <lol-scrim-form
-                        [teams]="mine.value().teams"
-                        [saving]="saving()"
-                        [errorCode]="errorCode()"
-                        (propose)="onPropose($event)"
-                    />
-                } @else {
-                    <p class="scrim-board__text" i18n="@@lol.scrim.board.leadersOnly">
-                        The captain and the manager of a team propose its scrims, and ask the other teams for a match.
-                    </p>
-                }
-            </nb-card-body>
-        </nb-card>
-    </div>
+                        <nb-form-field class="search__field" [class.search__field--set]="criteria().minTier !== null">
+                            <nb-icon nbPrefix icon="award-outline" />
+                            <nb-select
+                                fullWidth
+                                size="small"
+                                i18n-placeholder="@@lol.scrim.board.minTier"
+                                placeholder="Min. rank"
+                                [ngModel]="criteria().minTier"
+                                (ngModelChange)="setMinTier($event)"
+                            >
+                                @if (criteria().minTier; as tier) {
+                                    <nb-select-label>
+                                        <span class="gc-select-option">
+                                            <lol-rank-emblem [tier]="tier" size="crest" alt="" />
+                                            {{ tier | gameTerm }}
+                                        </span>
+                                    </nb-select-label>
+                                }
+                                <nb-option [value]="null" i18n="@@lol.scrim.board.anyMinTier">No minimum</nb-option>
+                                @for (tier of tiers; track tier) {
+                                    <nb-option [value]="tier">
+                                        <span class="gc-select-option">
+                                            <lol-rank-emblem [tier]="tier" size="crest" alt="" />
+                                            {{ tier | gameTerm }}
+                                        </span>
+                                    </nb-option>
+                                }
+                            </nb-select>
+                        </nb-form-field>
+
+                        <nb-form-field class="search__field" [class.search__field--set]="criteria().maxTier !== null">
+                            <nb-icon nbPrefix icon="award-outline" />
+                            <nb-select
+                                fullWidth
+                                size="small"
+                                i18n-placeholder="@@lol.scrim.board.maxTier"
+                                placeholder="Max. rank"
+                                [ngModel]="criteria().maxTier"
+                                (ngModelChange)="setMaxTier($event)"
+                            >
+                                @if (criteria().maxTier; as tier) {
+                                    <nb-select-label>
+                                        <span class="gc-select-option">
+                                            <lol-rank-emblem [tier]="tier" size="crest" alt="" />
+                                            {{ tier | gameTerm }}
+                                        </span>
+                                    </nb-select-label>
+                                }
+                                <nb-option [value]="null" i18n="@@lol.scrim.board.anyMaxTier">No maximum</nb-option>
+                                @for (tier of tiers; track tier) {
+                                    <nb-option [value]="tier">
+                                        <span class="gc-select-option">
+                                            <lol-rank-emblem [tier]="tier" size="crest" alt="" />
+                                            {{ tier | gameTerm }}
+                                        </span>
+                                    </nb-option>
+                                }
+                            </nb-select>
+                        </nb-form-field>
+
+                        <div
+                            class="scrim-board__hours"
+                            [class.scrim-board__hours--set]="criteria().from !== null || criteria().to !== null"
+                        >
+                            <nb-icon icon="clock-outline" />
+                            <label for="scrim-from" i18n="@@lol.scrim.board.from">Between</label>
+                            <input
+                                id="scrim-from"
+                                nbInput
+                                fieldSize="small"
+                                type="time"
+                                [ngModel]="criteria().from"
+                                (ngModelChange)="setFrom($event)"
+                            />
+                            <label for="scrim-to" i18n="@@lol.scrim.board.to">and</label>
+                            <input
+                                id="scrim-to"
+                                nbInput
+                                fieldSize="small"
+                                type="time"
+                                [ngModel]="criteria().to"
+                                (ngModelChange)="setTo($event)"
+                            />
+                        </div>
+
+                        @if (hasFilters()) {
+                            <button
+                                class="search__clear"
+                                nbButton
+                                ghost
+                                size="small"
+                                status="basic"
+                                type="button"
+                                (click)="clearFilters()"
+                            >
+                                <nb-icon icon="close-outline" />
+                                <span i18n="@@lol.search.clear">Clear</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+        </nb-card-body>
+    </nb-card>
+
+    @if (pending()) {
+        <ul class="search__results">
+            @for (placeholder of placeholders; track placeholder) {
+                <li class="search-hit search-hit--skeleton" aria-busy="true">
+                    <gc-skeleton width="8rem" height="1rem" />
+                    <gc-skeleton width="72%" height="0.85rem" />
+                </li>
+            }
+        </ul>
+    } @else if (failed()) {
+        <p class="search__empty" i18n="@@lol.scrim.board.failed">
+            The scrims could not be loaded. Try again in a moment.
+        </p>
+    } @else if (shown().length > 0) {
+        <ul class="search__results">
+            @for (scrim of shown(); track scrim.publicId) {
+                <li><lol-scrim-card [scrim]="scrim" /></li>
+            }
+        </ul>
+    } @else if (scope() === "mine") {
+        <p class="search__empty" i18n="@@lol.scrim.board.noneMine">Your teams have no scrim planned.</p>
+    } @else if (hasFilters()) {
+        <p class="search__empty" i18n="@@lol.scrim.board.noMatch">No scrim matches these criteria.</p>
+    } @else {
+        <p class="search__empty" i18n="@@lol.scrim.board.noneOpen">No team is looking for an opponent at the moment.</p>
+    }
 </section>

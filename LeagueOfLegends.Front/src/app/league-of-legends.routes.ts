@@ -126,6 +126,14 @@ export const leagueOfLegendsRoutes: Routes = [
                     ),
             },
             {
+                path: "scrims/new",
+                data: { breadcrumb: $localize`:@@lol.breadcrumb.scrimCreate:Propose a scrim` },
+                loadComponent: () =>
+                    import("./features/scrims/pages/scrim-create/scrim-create.component").then(
+                        (m) => m.ScrimCreateComponent,
+                    ),
+            },
+            {
                 path: "scrims/:publicId",
                 data: { breadcrumb: $localize`:@@lol.breadcrumb.scrim:Scrim` },
                 loadComponent: () =>

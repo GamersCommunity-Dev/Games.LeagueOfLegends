@@ -28,8 +28,11 @@ describe("leagueOfLegendsRoutes", () => {
         expect(paths.indexOf("teams/new")).toBeLessThan(paths.indexOf("teams/:publicId"));
     });
 
-    it("opens the scrims and their sheet", () => {
+    it("opens the scrims, the form to propose one and their sheet", () => {
+        const paths = children.map((entry) => entry.path);
         expect(child("scrims")?.loadComponent).toBeTruthy();
+        expect(child("scrims/new")?.loadComponent).toBeTruthy();
         expect(child("scrims/:publicId")?.loadComponent).toBeTruthy();
+        expect(paths.indexOf("scrims/new")).toBeLessThan(paths.indexOf("scrims/:publicId"));
     });
 });
