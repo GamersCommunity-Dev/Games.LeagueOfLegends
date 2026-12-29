@@ -74,13 +74,7 @@ public class ScrimsService(
     private async Task<List<ScrimSummaryDto>> ListMineAsync(BusMessage message, CancellationToken ct)
     {
         var caller = await CallerAuth.RequirePlayerAsync<Player>(_context, message, ct);
-        var now = DateTime.UtcNow;
-        var teams = _context.TeamMembers.Where(m => m.IdPlayer == caller.Id).Select(m => m.IdTeam);
-        var mine = _context.Scrims.AsNoTracking().Where(s =>
-            (s.IdOpponent != null && s.DateHourEnd > now && (teams.Contains(s.IdTeam) || teams.Contains(s.IdOpponent.Value)))
-            || (s.IdOpponent == null && s.DateHourBegin > now
-                && (teams.Contains(s.IdTeam) || s.ScrimRequests.Any(r => !r.Refused && teams.Contains(r.IdTeam)))));
-
+        var mine = ScrimViews.PlayedBy(_context, caller.Id, DateTime.UtcNow);
         return await ScrimViews.SummariesAsync(_context, Listed(mine), caller.Id, ct);
     }
 

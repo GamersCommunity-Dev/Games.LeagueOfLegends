@@ -1,4 +1,5 @@
 using GamersCommunity.Core.AccountData;
+using GamersCommunity.Core.Agenda;
 using GamersCommunity.Core.Games;
 using GamersCommunity.Core.Hosting;
 using GamersCommunity.Core.Logging;
@@ -9,6 +10,7 @@ using GamersCommunity.Core.Services;
 using GamersCommunity.Core.Stats;
 using LeagueOfLegends.Consumer.Configuration;
 using LeagueOfLegends.Consumer.Integration;
+using LeagueOfLegends.Consumer.Services.Data;
 using LeagueOfLegends.Consumer.Services.Infra;
 using LeagueOfLegends.Database.Context;
 using LeagueOfLegends.Database.Seed;
@@ -50,6 +52,8 @@ public class Program
                     .WithScopedLifetime());
                 services.AddScoped<HealthService>();
                 services.AddGameStats<GameStatsProvider>();
+                services.AddScoped<ScrimRequestsService>();
+                services.AddGameAgenda<AgendaProvider>();
                 services.AddAccountData<AccountDataProvider>();
                 services.AddHostedService<PlatformEventsSubscriber>();
                 services.AddGameRegistration(context.Configuration);
