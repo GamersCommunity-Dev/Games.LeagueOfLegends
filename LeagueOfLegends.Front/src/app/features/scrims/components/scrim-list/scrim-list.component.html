@@ -2,16 +2,20 @@
     @for (scrim of scrims(); track scrim.publicId) {
         <li>
             <a class="scrim-list__row" [routerLink]="[scrimsLink, scrim.publicId]">
-                <span class="scrim-list__main">
-                    <strong class="scrim-list__title">{{ scrim.title() }}</strong>
-                    <span class="scrim-list__when">
-                        {{ scrim.begin | date: "fullDate" }}, {{ scrim.begin | date: "shortTime" }} –
-                        {{ scrim.end | date: "shortTime" }}
-                    </span>
-                    <span class="scrim-list__meta">{{ scrim.host.levelLabel() }} · {{ scrim.formatLabel() }}</span>
+                <strong class="scrim-list__title">{{ scrim.title() }}</strong>
+                <span class="scrim-list__when">
+                    {{ scrim.begin | date: "EEE d MMM" }}, {{ scrim.begin | date: "shortTime" }} –
+                    {{ scrim.end | date: "shortTime" }}
                 </span>
                 <span class="scrim-list__status" [class.scrim-list__status--active]="scrim.isActive()">
                     {{ scrim.statusLabel() }}
+                </span>
+                <span class="scrim-list__facts">
+                    <span class="scrim-list__fact">{{ scrim.host.tierLabel() }}</span>
+                    @if (scrim.host.regionCode; as region) {
+                        <span class="scrim-list__fact">{{ region | gameTerm }}</span>
+                    }
+                    <span class="scrim-list__fact">{{ scrim.formatLabel() }}</span>
                 </span>
             </a>
         </li>

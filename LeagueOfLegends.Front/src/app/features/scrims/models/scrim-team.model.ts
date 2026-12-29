@@ -28,9 +28,14 @@ export class ScrimTeam {
         );
     }
 
+    /** Average rank of the line-up. */
+    public tierLabel(): string {
+        return this.averageTier ? gameTerm(this.averageTier) : $localize`:@@lol.scrim.team.unranked:Unranked`;
+    }
+
     /** Average rank and region, whatever is known of them. */
     public levelLabel(): string {
-        const tier = this.averageTier ? gameTerm(this.averageTier) : $localize`:@@lol.scrim.team.unranked:Unranked`;
+        const tier = this.tierLabel();
         return this.regionCode ? `${tier} · ${gameTerm(this.regionCode)}` : tier;
     }
 }
