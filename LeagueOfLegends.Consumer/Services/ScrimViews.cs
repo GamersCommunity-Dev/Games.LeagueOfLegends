@@ -20,6 +20,18 @@ public static class ScrimViews
         context.Teams.AsNoTracking().Where(t => t.TeamMembers.Any(m =>
             m.IdPlayer == playerId && Organizers.Contains(m.IdTeamRankNavigation.Code)));
 
+    /// <summary>
+    /// What the teams of the player will play, propose or have asked for.
+    /// </summary>
+    public static IQueryable<Scrim> PlayedBy(LeagueOfLegendsDbContext context, int playerId, DateTime now)
+    {
+        var teams = context.TeamMembers.Where(m => m.IdPlayer == playerId).Select(m => m.IdTeam);
+        return context.Scrims.AsNoTracking().Where(s =>
+            (s.IdOpponent != null && s.DateHourEnd > now && (teams.Contains(s.IdTeam) || teams.Contains(s.IdOpponent.Value)))
+            || (s.IdOpponent == null && s.DateHourBegin > now
+                && (teams.Contains(s.IdTeam) || s.ScrimRequests.Any(r => !r.Refused && teams.Contains(r.IdTeam)))));
+    }
+
     public static async Task<List<ScrimSummaryDto>> SummariesAsync(
         LeagueOfLegendsDbContext context,
         IQueryable<Scrim> scrims,

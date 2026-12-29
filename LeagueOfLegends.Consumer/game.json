@@ -21,6 +21,7 @@
     { "name": "TeamLinks", "public": ["List"], "private": ["Create", "Update", "Reorder", "Delete"] },
     { "name": "Scrims", "public": ["Get", "Search"], "private": ["ListMine", "Create", "Cancel", "Withdraw"] },
     { "name": "ScrimRequests", "private": ["Create", "Review", "Delete"] },
+    { "name": "Agenda", "private": ["ListMine", "Answer"] },
     { "name": "PlayerPictures", "public": ["List"], "private": ["Create", "Update", "Delete"] },
     { "name": "PlayerVideos", "public": ["List"], "private": ["Create", "Update", "Delete"] },
     { "name": "PlayerStreams", "public": ["List"], "private": ["Create", "Update", "Delete"] }

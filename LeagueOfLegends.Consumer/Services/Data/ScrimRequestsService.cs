@@ -31,7 +31,7 @@ public class ScrimRequestsService(LeagueOfLegendsDbContext context, IScrimNotifi
                 return JsonSafe.Serialize(await CreateAsync(message, ct));
 
             case "REVIEW":
-                return JsonSafe.Serialize(await ReviewAsync(message, ct));
+                return JsonSafe.Serialize(await ReviewAsync(message, ScrimsService.Parse<ScrimRequestReviewRequest>(message), ct));
 
             case "DELETE":
                 return JsonSafe.Serialize(await DeleteAsync(message, ct));
@@ -87,9 +87,8 @@ public class ScrimRequestsService(LeagueOfLegendsDbContext context, IScrimNotifi
     /// <summary>
     /// The host accepts a team, which books both of them, or declines it.
     /// </summary>
-    private async Task<ScrimDto> ReviewAsync(BusMessage message, CancellationToken ct)
+    public async Task<ScrimDto> ReviewAsync(BusMessage message, ScrimRequestReviewRequest request, CancellationToken ct)
     {
-        var request = ScrimsService.Parse<ScrimRequestReviewRequest>(message);
         var (caller, target) = await RequireRequestAsync(message, request.PublicId, ct);
         var hostId = target.IdScrimNavigation.IdTeam;
         await TeamAuth.RequireStandingAsync(_context, hostId, caller.Id, TeamRankCodes.Manager, ct);

@@ -98,6 +98,40 @@ public class ScrimLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(co
     }
 
     [IntegrationFact]
+    public async Task The_profile_page_lists_the_scrims_and_answers_the_requests()
+    {
+        var host = await CreateTeamAsync("Ironwolves");
+        var guest = await CreateTeamAsync("Solstice");
+        var (coach, _) = await LoadPlayerAsync();
+        await JoinAsync(host.Team, "coach", coach, host.Captain);
+        var scrim = await ProposedAsync(host, Evening);
+        await RequestAsync(scrim, guest);
+
+        var asked = await AgendaAsync(guest.Captain);
+        Assert.Equal(("Ironwolves contre Solstice", "Demande envoyée", false), OutingOf(asked));
+        Assert.Empty(asked.GetProperty("requests").EnumerateArray());
+        Assert.Equal(("Ironwolves cherche un adversaire", "Pas encore d'adversaire", false), OutingOf(await AgendaAsync(host.Captain)));
+
+        // Whoever cannot answer is not asked to.
+        Assert.Empty((await AgendaAsync(coach)).GetProperty("requests").EnumerateArray());
+        var request = Assert.Single((await AgendaAsync(host.Captain)).GetProperty("requests").EnumerateArray());
+        Assert.Equal("Solstice veut jouer contre Ironwolves", request.GetProperty("title").GetProperty("fr").GetString());
+        Assert.Equal($"/teams/{guest.Team}", request.GetProperty("path").GetString());
+        Assert.Equal(Evening, request.GetProperty("begin").GetDateTime());
+        await RefusedAsync("TEAM_RANK_REQUIRED", AnswerAsync(Id(request), coach));
+
+        await AnswerAsync(Id(request), host.Captain);
+        var confirmed = await AgendaAsync(host.Captain);
+        Assert.Equal(("Ironwolves contre Solstice", "Match confirmé", true), OutingOf(confirmed));
+        Assert.Empty(confirmed.GetProperty("requests").EnumerateArray());
+        Assert.True(OutingOf(await AgendaAsync(coach)).Confirmed);
+        await RefusedAsync("SCRIM_REQUEST_NOT_FOUND", AnswerAsync(Id(request), host.Captain));
+
+        // Nothing planned, or no sheet at all: an empty agenda, not an error.
+        Assert.Empty((await AgendaAsync(Guid.NewGuid())).GetProperty("outings").EnumerateArray());
+    }
+
+    [IntegrationFact]
     public async Task Two_hosts_never_book_the_same_team_at_once()
     {
         var guest = await CreateTeamAsync("Wanted");
@@ -181,6 +215,20 @@ public class ScrimLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(co
 
     private Task<JsonElement> ReviewAsync(Guid request, bool accept, Guid caller) =>
         Consumer.SendAsync("ScrimRequests", "Review", new { publicId = request, accept }, caller);
+
+    private Task<JsonElement> AgendaAsync(Guid caller) => Consumer.SendAsync("Agenda", "ListMine", caller: caller);
+
+    private Task<JsonElement> AnswerAsync(Guid request, Guid caller) =>
+        Consumer.SendAsync("Agenda", "Answer", new { publicId = request, accept = true }, caller);
+
+    private static (string? Title, string? Status, bool Confirmed) OutingOf(JsonElement agenda)
+    {
+        var outing = Assert.Single(agenda.GetProperty("outings").EnumerateArray());
+        return (
+            outing.GetProperty("title").GetProperty("fr").GetString(),
+            outing.GetProperty("status").GetProperty("fr").GetString(),
+            outing.GetProperty("confirmed").GetBoolean());
+    }
 
     private Task<JsonElement> GetAsync(Guid scrim, Guid? caller) => Consumer.SendAsync("Scrims", "Get", caller: caller, publicId: scrim);
 
