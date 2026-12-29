@@ -4,19 +4,19 @@
 
 .scrim-list {
     display: grid;
-    gap: 0.6rem;
+    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+/* As tall as gc-entity-row, so the cards of the home page line up. */
 .scrim-list__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.4rem 1rem;
-    padding: 0.8rem 1rem;
+    display: grid;
+    align-content: space-between;
+    box-sizing: border-box;
+    height: 7.25rem;
+    padding: 0.55rem 1rem;
     border-radius: 0.6rem;
     background: var(--gc-surface-2, #162033);
     color: inherit;
@@ -33,33 +33,48 @@
     outline-offset: 2px;
 }
 
-.scrim-list__main {
-    display: grid;
-    gap: 0.15rem;
-    min-width: 0;
+.scrim-list__title,
+.scrim-list__when,
+.scrim-list__status {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .scrim-list__title {
     color: var(--game-accent, #c8aa6e);
-    overflow-wrap: anywhere;
+}
+
+.scrim-list__when {
+    font-size: 0.85rem;
+    opacity: 0.8;
 }
 
 .scrim-list__when::first-letter {
     text-transform: uppercase;
 }
 
-.scrim-list__meta {
-    font-size: 0.85rem;
-    opacity: 0.8;
-}
-
 .scrim-list__status {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 600;
 }
 
 .scrim-list__status--active {
     color: #7ff5cb;
+}
+
+.scrim-list__facts {
+    display: flex;
+    gap: 0.4rem;
+    overflow: hidden;
+}
+
+.scrim-list__fact {
+    flex-shrink: 0;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 6%);
+    font-size: 0.75rem;
 }
 
 .scrim-list__empty {
