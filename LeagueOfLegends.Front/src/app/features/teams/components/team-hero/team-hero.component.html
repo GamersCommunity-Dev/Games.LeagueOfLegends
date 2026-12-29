@@ -2,17 +2,19 @@
 
 <header class="team-hero">
     <div class="team-hero__game">
+        @if (currentGame(); as game) {
+            <img class="team-hero__game-icon" [src]="game.iconUrl" alt="" />
+        }
         <div class="team-hero__game-text">
             <p class="team-hero__kicker" i18n="@@lol.team.hero.kicker">Team sheet</p>
-            <p class="team-hero__game-name">{{ gameName }}</p>
+            <p class="team-hero__game-name">{{ currentGame()?.title ?? gameNameFallback }}</p>
         </div>
     </div>
 
     <div class="team-hero__identity">
         @if (sheet.crest; as crest) {
             <lol-team-crest [crest]="crest" [size]="84" />
-        }
-        @if (sheet.tag) {
+        } @else if (sheet.tag) {
             <span class="team-hero__tag">{{ sheet.tag }}</span>
         }
         <div class="team-hero__who">
