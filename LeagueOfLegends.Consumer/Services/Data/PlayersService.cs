@@ -22,6 +22,7 @@ public class PlayersService(
 {
     private const int MaxPresentationLength = 4000;
     private static readonly Regex TagLinePattern = new("^[A-Za-z0-9]{2,5}$", RegexOptions.Compiled);
+    private static readonly Regex InvisiblePattern = new(@"[\p{Cc}\p{Cf}]", RegexOptions.Compiled);
     private static readonly HashSet<string> ApexTiers = new(StringComparer.OrdinalIgnoreCase)
     {
         "master", "grandmaster", "challenger",
@@ -502,9 +503,13 @@ public class PlayersService(
         division = normalizedDivision;
     }
 
+    /// <summary>Drops the control and direction marks that text copied from another app may carry.</summary>
+    private static string? StripInvisible(string? value) =>
+        value is null ? null : InvisiblePattern.Replace(value, string.Empty);
+
     private static string? NormalizeGameName(string? value)
     {
-        var name = value?.Trim();
+        var name = StripInvisible(value)?.Trim();
         if (string.IsNullOrEmpty(name))
             return null;
         if (name.Length is < 3 or > 16)
@@ -514,9 +519,13 @@ public class PlayersService(
 
     private static string? NormalizeTagLine(string? value)
     {
-        var tag = value?.Trim();
+        var tag = StripInvisible(value)?.Trim();
         if (string.IsNullOrEmpty(tag))
             return null;
+
+        // Riot shows the tag as "#0999", so players type or paste it with its separator.
+        if (tag[0] == '#')
+            tag = tag[1..].TrimStart();
         if (!TagLinePattern.IsMatch(tag))
             throw new BadRequestException("TAG_LINE_INVALID", "Tag line must be 2 to 5 letters or digits");
         return tag.ToUpperInvariant();

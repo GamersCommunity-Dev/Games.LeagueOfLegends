@@ -10,7 +10,7 @@
                     nbInput
                     fullWidth
                     type="text"
-                    maxlength="16"
+                    maxlength="32"
                     [ngModel]="gameName()"
                     (ngModelChange)="gameName.set($event)"
                     [ngModelOptions]="{ standalone: true }"
@@ -22,7 +22,7 @@
                     nbInput
                     fullWidth
                     type="text"
-                    maxlength="5"
+                    maxlength="32"
                     [ngModel]="tagLine()"
                     (ngModelChange)="tagLine.set($event)"
                     [ngModelOptions]="{ standalone: true }"
