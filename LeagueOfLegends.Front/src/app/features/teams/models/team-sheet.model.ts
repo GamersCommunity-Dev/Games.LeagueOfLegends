@@ -1,4 +1,3 @@
-import { TIER_ORDER } from "@features/scrims/models/scrim-filter";
 import { TeamSheetDto } from "@features/teams/dto/team-sheet.dto";
 import { TEAM_RANK_CAPTAIN, TEAM_RANK_COACH, TEAM_RANK_MANAGER, TeamMember, teamRankWeight } from "./team.model";
 import { TeamCrest } from "@shared/models/team-crest";
@@ -62,17 +61,6 @@ export class TeamSheet {
 
     public isCaptain(): boolean {
         return this.viewerRank === TEAM_RANK_CAPTAIN;
-    }
-
-    /** Average solo rank of the main players, as for the scrims. The unranked do not count. */
-    public averageTier(): string | null {
-        const levels = this.members
-            .filter((member) => member.isPlayerSeat() && member.isMain())
-            .map((member) => TIER_ORDER.indexOf(member.solo?.tier ?? ""))
-            .filter((level) => level >= 0);
-        return levels.length === 0
-            ? null
-            : TIER_ORDER[Math.round(levels.reduce((sum, level) => sum + level, 0) / levels.length)];
     }
 
     public mainCount(): number {

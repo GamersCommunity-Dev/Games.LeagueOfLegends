@@ -1,4 +1,5 @@
 import { gatewayUrl } from "@gamerscommunity-dev/gc-msw";
+import { PageCardDto } from "@gamerscommunity-dev/gc-ui";
 import { PlayerMediaCreateRequestDto, PlayerMediaDto, PlayerMediaListRequestDto } from "@gamerscommunity-dev/gc-sdk";
 import { PlayerUpdateRequestDto } from "@features/players/dto/player-update-request.dto";
 import { PlayerLoadRequestDto } from "@features/players/dto/player-load-request.dto";
@@ -20,6 +21,8 @@ import { TeamDisbandRequestDto } from "@features/teams/dto/team-disband-request.
 import { TeamCreateRequestDto } from "@features/teams/dto/team-create-request.dto";
 import { PlayerTeamDto } from "@features/teams/dto/player-team.dto";
 import { http, HttpResponse } from "msw";
+import { teamCrestUrl } from "@shared/components/team-crest/team-crest-url";
+import { gameTerm } from "@shared/pipes/game-term.pipe";
 import { environment } from "../environments/environment";
 import { mockPlayerPictures, mockPlayerStreams, mockPlayerVideos } from "./catalog/media";
 import { CreateLfgMessageRequestDto } from "@features/lfg/dto/create-lfg-message-request.dto";
@@ -748,6 +751,10 @@ export const handlers = [
             });
         return HttpResponse.json(pageByCursor(items, body));
     }),
+    http.post(gatewayUrl(environment.apiUrl, "leagueoflegends", "LinkCards", "actions", "Get"), async ({ request }) => {
+        const card = mockLinkCard(((await request.json()) as { path: string }).path);
+        return card ? HttpResponse.json(card) : HttpResponse.json({ message: "NOT_FOUND" }, { status: 404 });
+    }),
     http.get(`${playersUrl}/:publicId`, ({ params }) => {
         const sheet = playerSheetByPublicId(String(params["publicId"] ?? ""), player);
         if (!sheet) {
@@ -837,3 +844,42 @@ export const handlers = [
         });
     }),
 ];
+
+/** The server knows more: this is enough to see a card. */
+function mockLinkCard(path: string): PageCardDto | null {
+    const [, page, publicId] = path.split("/");
+    if (page === "players") {
+        const sheet = playerSheetByPublicId(publicId, player);
+        return sheet
+            ? {
+                  kind: { en: "Player sheet", fr: "Fiche de joueur" },
+                  title: sheet.nickname,
+                  suffix: `#${sheet.discriminator}`,
+                  imageUrl: sheet.avatarUrl,
+                  facts: sheet.solo?.tier ? [{ en: `Solo ${gameTerm(sheet.solo.tier)}` }] : [],
+              }
+            : null;
+    }
+    if (page === "teams") {
+        const team = teams.find((item) => item.publicId === publicId) ?? teamSheetByPublicId(publicId);
+        return team
+            ? {
+                  kind: { en: "Team", fr: "Équipe" },
+                  title: team.entitled,
+                  suffix: `#${team.discriminator}`,
+                  imageUrl: team.crest ? teamCrestUrl(team.crest) : undefined,
+                  lineHtml: team.sentence ?? undefined,
+                  facts: team.tag ? [{ en: team.tag }] : [],
+              }
+            : null;
+    }
+    const scrim = page === "scrims" ? mockScrimByPublicId(publicId)?.summary : null;
+    return scrim
+        ? {
+              kind: { en: "Scrim" },
+              title: scrim.host.entitled,
+              date: { at: scrim.begin },
+              facts: [{ en: scrim.format }],
+          }
+        : null;
+}
