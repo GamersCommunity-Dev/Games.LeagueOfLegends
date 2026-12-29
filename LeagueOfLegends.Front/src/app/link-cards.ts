@@ -2,11 +2,12 @@
 
 import { formatDate } from "@angular/common";
 import { inject, LOCALE_ID } from "@angular/core";
+import { PlayerRank } from "@features/players/models/player-rank.model";
 import { PlayersService } from "@features/players/services/players.service";
 import { ScrimsService } from "@features/scrims/services/scrims.service";
 import { TeamsService } from "@features/teams/services/teams.service";
 import { GC_ENVIRONMENT } from "@gamerscommunity-dev/gc-sdk";
-import { GameLinkCardMatch, GameLinkCards, richHtmlToLine } from "@gamerscommunity-dev/gc-ui";
+import { GameLinkCardMatch, GameLinkCards, richHtmlToParts } from "@gamerscommunity-dev/gc-ui";
 import { teamCrestUrl } from "@shared/components/team-crest/team-crest-url";
 import { gameTerm } from "@shared/pipes/game-term.pipe";
 import { environment } from "environments/environment";
@@ -55,22 +56,29 @@ async function playerCard(publicId: string): CardContent {
         visual: { kind: "image", url: sheet.avatarUrl, shape: "circle" },
         line: sheet.riotId ?? undefined,
         facts: [
-            sheet.solo ? [gameTerm(sheet.solo.tier), gameTerm(sheet.solo.division)].filter(Boolean).join(" ") : "",
+            sheet.solo ? $localize`:@@lol.card.solo:Solo ${rankLabel(sheet.solo)}:rank:` : "",
+            sheet.flex ? $localize`:@@lol.card.flex:Flex ${rankLabel(sheet.flex)}:rank:` : "",
             gameTerm(sheet.primaryLane?.code),
             gameTerm(sheet.region?.code),
         ].filter(Boolean),
     };
 }
 
+function rankLabel(rank: PlayerRank): string {
+    return [gameTerm(rank.tier), gameTerm(rank.division)].filter(Boolean).join(" ");
+}
+
 async function teamCard(publicId: string): CardContent {
     const team = await firstValueFrom(inject(TeamsService).getByPublicId(publicId));
+    const tier = team.averageTier();
 
     return {
         title: team.entitled,
         suffix: `#${team.discriminator}`,
         visual: { kind: "image", url: team.crest ? teamCrestUrl(team.crest) : "", shape: "plain" },
-        line: richHtmlToLine(team.sentence) || undefined,
+        line: richHtmlToParts(team.sentence),
         facts: [
+            tier ? $localize`:@@lol.card.averageRank:Average rank ${gameTerm(tier)}:rank:` : "",
             team.tag ?? "",
             gameTerm(team.regionCode),
             team.playerSlotCount === 1
