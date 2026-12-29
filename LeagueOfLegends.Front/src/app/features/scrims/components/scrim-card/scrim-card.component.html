@@ -1,0 +1,37 @@
+<article class="search-hit" [attr.data-tier]="scrim().host.averageTier">
+    <a class="search-hit__cover" [routerLink]="link()" [attr.aria-label]="scrim().title()"></a>
+    <div class="search-hit__head">
+        @if (scrim().host.crest; as crest) {
+            <lol-team-crest [crest]="crest" [size]="44" />
+        } @else {
+            <span class="search-hit__mark" aria-hidden="true">
+                {{ scrim().host.tag || scrim().host.entitled.charAt(0) }}
+            </span>
+        }
+        <span class="search-hit__who">
+            <span class="search-hit__name gc-display">{{ name() }}</span>
+            <span class="scrim-card__level">
+                @if (scrim().host.averageTier; as tier) {
+                    <lol-rank-emblem [tier]="tier" size="crest" alt="" />
+                    {{ tier | gameTerm }}
+                } @else {
+                    <span i18n="@@lol.scrim.team.unranked">Unranked</span>
+                }
+            </span>
+        </span>
+    </div>
+    <div class="search-hit__ladder">
+        <nb-icon icon="clock-outline" />
+        <span class="scrim-card__day">{{ scrim().begin | date: "EEE d MMM" }}</span>
+        <strong>{{ scrim().begin | date: "shortTime" }} – {{ scrim().end | date: "shortTime" }}</strong>
+    </div>
+    <ul class="search-hit__facts">
+        @if (scrim().host.regionCode; as region) {
+            <li>{{ region | gameTerm }}</li>
+        }
+        <li>{{ scrim().formatLabel() }}</li>
+        @if (scrim().isActive()) {
+            <li class="scrim-card__status">{{ scrim().statusLabel() }}</li>
+        }
+    </ul>
+</article>

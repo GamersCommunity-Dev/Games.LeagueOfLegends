@@ -1,0 +1,28 @@
+@use "@gamerscommunity-dev/gc-theme/search";
+@use "../../../../shared/styles/search-hit";
+
+:host {
+    display: grid;
+}
+
+.scrim-card__level {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+}
+
+.scrim-card__day::first-letter {
+    text-transform: uppercase;
+}
+
+.search-hit__facts .scrim-card__status {
+    color: #7ff5cb;
+    font-weight: 600;
+}
+
+/* Both teams of a match show in full. */
+.search-hit__name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

@@ -1,69 +1,5 @@
 @use "@gamerscommunity-dev/gc-theme/search";
-
-.search-hit[data-tier="iron"] {
-    --hit-accent: #9a9a9a;
-}
-
-.search-hit[data-tier="bronze"] {
-    --hit-accent: #b88a5a;
-}
-
-.search-hit[data-tier="silver"] {
-    --hit-accent: #b0c0cc;
-}
-
-.search-hit[data-tier="gold"] {
-    --hit-accent: #d4af37;
-}
-
-.search-hit[data-tier="platinum"] {
-    --hit-accent: #5ec8c8;
-}
-
-.search-hit[data-tier="emerald"] {
-    --hit-accent: #3dbf7a;
-}
-
-.search-hit[data-tier="diamond"] {
-    --hit-accent: #5aa8ff;
-}
-
-.search-hit[data-tier="master"] {
-    --hit-accent: #9b59d0;
-}
-
-.search-hit[data-tier="grandmaster"] {
-    --hit-accent: #c0392b;
-}
-
-.search-hit[data-tier="challenger"] {
-    --hit-accent: #f1c40f;
-}
-
-.search-hit__mark,
-.search-hit__avatar {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.35rem;
-    height: 2.35rem;
-    overflow: hidden;
-    border-radius: 0.35rem;
-    background: color-mix(in srgb, var(--hit-accent) 28%, var(--gc-surface-2, #1a2234));
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--hit-accent) 45%, transparent);
-}
-
-.search-hit__avatar img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+@use "../../../../shared/styles/search-hit";
 
 .search-hit__initials {
     font-size: 0.95rem;
@@ -75,20 +11,6 @@
     gap: 0.3rem;
     font-size: 0.75rem;
     opacity: 0.8;
-}
-
-.search-hit__ladder {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.3rem 0.55rem;
-    border-radius: 0.55rem;
-    border: 1px solid color-mix(in srgb, var(--hit-accent) 38%, transparent);
-    background:
-        linear-gradient(115deg, color-mix(in srgb, var(--hit-accent) 16%, transparent), transparent 58%),
-        rgb(0 0 0 / 28%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
-    font-size: 0.82rem;
 }
 
 .search-hit__fact--accent {

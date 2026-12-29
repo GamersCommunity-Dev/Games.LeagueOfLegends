@@ -144,6 +144,33 @@ test("A player founds a team from the home page, then saves its settings", async
     assert.deepEqual(page.errors, []);
 });
 
+test("A captain filters the scrims by level and hours, then proposes one", async (t) => {
+    const page = await open(t, "en-US/league-of-legends/scrims");
+    const evening = page.locator("lol-scrim-card", { hasText: "Iron Circuit" });
+    const afternoon = page.locator("lol-scrim-card", { hasText: "Emberlane" });
+    await evening.waitFor();
+    await afternoon.waitFor();
+
+    await page.getByLabel("Between").fill("20:00");
+    await page.getByLabel("and", { exact: true }).fill("23:00");
+    await afternoon.waitFor({ state: "detached" });
+    await evening.waitFor();
+
+    await page.locator("nb-select", { hasText: "Max. rank" }).click();
+    await page.locator("nb-option", { hasText: "Iron" }).click();
+    await page.getByText("No scrim matches these criteria.").waitFor();
+    await page.getByRole("button", { name: "Clear" }).click();
+    await afternoon.waitFor();
+    assert.equal(await page.getByLabel("Between").inputValue(), "");
+
+    await page.getByRole("link", { name: "Propose a scrim" }).click();
+    const inAMonth = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+    await page.getByLabel("Date").fill(inAMonth);
+    await page.getByRole("button", { name: "Propose this scrim" }).click();
+    await page.getByRole("heading", { name: "Nightveil is looking for an opponent" }).waitFor();
+    assert.deepEqual(page.errors, []);
+});
+
 /** Opens the menu of a chat message and picks an entry; the menu lives outside the message. */
 async function pickInMenu(page, message, entry) {
     await message.getByRole("button", { name: /^Actions/ }).click();

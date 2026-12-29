@@ -6,7 +6,8 @@
             "scrims": "Scrims",
             "search": "Recherche",
             "team": "Équipe",
-            "teamCreate": "Fonder une équipe"
+            "teamCreate": "Fonder une équipe",
+            "scrimCreate": "Proposer un scrim"
         }
     }
 }

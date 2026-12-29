@@ -22,6 +22,7 @@ Scrims entre équipes, badges team dans le shell, notifications.
 - [x] `ScrimRequests.Create` / `Review` / `Delete`
 - [x] Une équipe n'est jamais réservée deux fois, même si deux hôtes l'acceptent en même temps (`ScrimWrites.ForTeamsAsync`)
 - [x] Front : `/league-of-legends/scrims`, fiche du scrim, prochains scrims sur l'accueil
+- [x] Recherche de scrims : filtres par région, rang moyen de l'équipe (min. et max.) et horaires (le match entier tient dans la tranche). Les filtres sont dans l'URL et s'appliquent aux 200 prochains scrims renvoyés par `Search`. Formulaire sur `/league-of-legends/scrims/new`
 - [x] Notifications `scrim_request` et `scrim_update`
 - [x] MSW + Gateway
 
