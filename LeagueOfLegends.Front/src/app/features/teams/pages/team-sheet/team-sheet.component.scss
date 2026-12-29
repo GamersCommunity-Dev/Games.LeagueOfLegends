@@ -47,6 +47,12 @@
     pointer-events: none;
 }
 
+.team-hero--skeleton .team-hero__game {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
 .team-hero--skeleton .team-hero__game-text,
 .team-hero--skeleton .team-hero__identity {
     display: flex;

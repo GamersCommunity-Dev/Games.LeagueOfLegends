@@ -16,6 +16,20 @@
         var(--gc-surface-2, rgba(255, 255, 255, 0.04));
 }
 
+.team-hero__game {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.team-hero__game-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.6rem;
+    object-fit: cover;
+}
+
 .team-hero__game-text {
     min-width: 0;
 }
