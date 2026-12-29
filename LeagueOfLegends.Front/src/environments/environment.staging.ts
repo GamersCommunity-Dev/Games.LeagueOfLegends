@@ -6,5 +6,6 @@ export const environment: Environment = {
     apiUrl: "https://gc-api-staging.bariserv.net/api",
     useMocks: false,
     hubUrl: "https://gc-api-staging.bariserv.net/hubs/lfg?game=leagueoflegends",
+    assetsUrl: "https://gc-staging.bariserv.net/games/leagueoflegends",
     assetsBaseUrl: "https://host.bariserv.net/GamersCommunity",
 };

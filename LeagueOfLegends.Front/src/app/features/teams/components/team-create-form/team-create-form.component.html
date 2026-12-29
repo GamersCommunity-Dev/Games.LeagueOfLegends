@@ -1,5 +1,5 @@
 <form class="team-create" (ngSubmit)="submit()">
-    <div class="team-create__grid">
+    <div class="team-create__fields">
         <div class="team-create__field">
             <label for="team-entitled" i18n="@@lol.team.form.name">Team name</label>
             <input
@@ -7,71 +7,113 @@
                 nbInput
                 fullWidth
                 type="text"
+                autocomplete="off"
+                minlength="3"
                 maxlength="50"
+                aria-describedby="team-entitled-hint"
                 [ngModel]="entitled()"
                 (ngModelChange)="entitled.set($event)"
                 [ngModelOptions]="{ standalone: true }"
             />
-            <small class="team-create__hint" i18n="@@lol.team.form.nameHint">
-                A number is appended to the name to keep the handle unique, like T1#1274.
+            <small id="team-entitled-hint" class="team-create__hint">
+                <span i18n="@@lol.team.form.nameLength">Between 3 and 50 characters.</span>
+                &ngsp;
+                <span i18n="@@lol.team.form.nameHint">
+                    A number is appended to the name to keep the handle unique, like T1#1274.
+                </span>
             </small>
         </div>
 
         <div class="team-create__field">
-            <label for="team-tag" i18n="@@lol.team.form.tag">Short tag</label>
+            <label for="team-tag">
+                <span i18n="@@lol.team.form.tag">Short tag</span>
+                &ngsp;
+                <span class="team-create__optional" i18n="@@lol.team.form.optional">(optional)</span>
+            </label>
             <input
                 id="team-tag"
+                class="team-create__tagInput"
                 nbInput
-                fullWidth
                 type="text"
+                autocomplete="off"
                 maxlength="5"
+                aria-describedby="team-tag-hint"
+                [attr.aria-invalid]="!tagValid()"
+                [status]="tagValid() ? 'basic' : 'danger'"
                 [ngModel]="tag()"
                 (ngModelChange)="tag.set($event)"
                 [ngModelOptions]="{ standalone: true }"
             />
-            <small class="team-create__hint" i18n="@@lol.team.form.tagHint">
-                Optional, 2 to 5 letters or digits. The team region is taken from your profile.
+            <small id="team-tag-hint" class="team-create__hint" i18n="@@lol.team.form.tagHint">
+                2 to 5 letters or digits, shown next to the team name.
             </small>
+        </div>
+
+        <div class="team-create__field">
+            <span class="team-create__label">
+                <span i18n="@@lol.team.crest.title">Crest</span>
+                &ngsp;
+                <span class="team-create__optional" i18n="@@lol.team.form.optional">(optional)</span>
+            </span>
+            <lol-team-crest-picker [(crest)]="crest" />
+        </div>
+
+        <div class="team-create__field">
+            <label for="team-sentence">
+                <span i18n="@@lol.team.form.sentence">Catchphrase</span>
+                &ngsp;
+                <span class="team-create__optional" i18n="@@lol.team.form.optional">(optional)</span>
+            </label>
+            <gc-rich-editor
+                id="team-sentence"
+                [maxLength]="255"
+                [placeholder]="sentencePlaceholder"
+                [value]="sentence()"
+                (valueChange)="sentence.set($event)"
+            />
         </div>
     </div>
 
-    <div class="team-create__field">
-        <label for="team-sentence" i18n="@@lol.team.form.sentence">Catchphrase</label>
-        <gc-rich-editor
-            id="team-sentence"
-            [maxLength]="255"
-            [placeholder]="sentencePlaceholder"
-            [value]="sentence()"
-            (valueChange)="sentence.set($event)"
-        />
-    </div>
-
-    @if (errorCode(); as code) {
-        <p class="team-create__error" role="alert">
-            @switch (code) {
-                @case ("VALIDATION") {
-                    <span i18n="@@lol.team.error.invalidName">
-                        The team name must be between 3 and 50 characters. The tag uses 2 to 5 letters or digits.
-                    </span>
-                }
-                @case ("TEAM_NAME_EXHAUSTED") {
-                    <span i18n="@@lol.team.error.nameExhausted">
-                        Too many teams share this name. Please pick another one.
-                    </span>
-                }
-                @default {
-                    <span i18n="@@lol.team.error.createFailed">The team could not be created.</span>
-                }
+    <aside class="team-create__side">
+        <div class="team-create__preview">
+            @if (crest(); as picked) {
+                <lol-team-crest [crest]="picked" [size]="112" />
             }
-        </p>
-    }
+            @if (tag().trim(); as label) {
+                <span class="team-create__previewTag">{{ label }}</span>
+            }
+            <p class="team-create__previewName gc-display">{{ entitled().trim() || namePlaceholder }}</p>
+            @if (regionCode(); as region) {
+                <p class="team-create__previewMeta">{{ region | gameTerm }}</p>
+            }
+        </div>
 
-    <footer class="team-create__actions">
-        <button nbButton ghost status="basic" type="button" (click)="cancel.emit()">
-            <span i18n="@@lol.team.form.cancel">Cancel</span>
-        </button>
-        <button nbButton status="primary" type="submit" [disabled]="!canSave()">
+        <p class="team-create__hint" i18n="@@lol.team.form.captainHint">
+            You become its captain. The team takes the region of your profile.
+        </p>
+
+        @if (errorCode(); as code) {
+            <p class="team-create__error" role="alert">
+                @switch (code) {
+                    @case ("VALIDATION") {
+                        <span i18n="@@lol.team.error.invalidName">
+                            The team name must be between 3 and 50 characters. The tag uses 2 to 5 letters or digits.
+                        </span>
+                    }
+                    @case ("TEAM_NAME_EXHAUSTED") {
+                        <span i18n="@@lol.team.error.nameExhausted">
+                            Too many teams share this name. Please pick another one.
+                        </span>
+                    }
+                    @default {
+                        <span i18n="@@lol.team.error.createFailed">The team could not be created.</span>
+                    }
+                }
+            </p>
+        }
+
+        <button nbButton fullWidth status="primary" type="submit" [disabled]="!canSave()">
             <span i18n="@@lol.team.form.submit">Found the team</span>
         </button>
-    </footer>
+    </aside>
 </form>

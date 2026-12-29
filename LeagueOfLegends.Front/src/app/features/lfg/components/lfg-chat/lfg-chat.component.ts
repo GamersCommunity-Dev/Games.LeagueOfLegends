@@ -1,19 +1,28 @@
 import { Component, computed, inject, input, OnDestroy, OnInit } from "@angular/core";
 import {
     LfgChatComponent as GcLfgChatComponent,
+    LfgChatLeadingDirective,
     LfgChatNeedsSheetDirective,
     LfgChatPublishErrorDirective,
     LfgChatLabels,
 } from "@gamerscommunity-dev/gc-widgets";
-import { LFG_KIND_TEAM, LfgKind } from "@features/lfg/models/lfg-message.model";
+import { LFG_KIND_TEAM, LfgKind, LfgMessage } from "@features/lfg/models/lfg-message.model";
 import { LfgChatStore } from "@features/lfg/stores/lfg-chat.store";
 import { LfgRealtimeService } from "@features/lfg/services/lfg-realtime.service";
 import { CreateSheetWallComponent } from "@shared/components/create-sheet-wall/create-sheet-wall.component";
+import { TeamCrestComponent } from "@shared/components/team-crest/team-crest.component";
 
 @Component({
     standalone: true,
     selector: "lol-lfg-chat",
-    imports: [GcLfgChatComponent, LfgChatNeedsSheetDirective, LfgChatPublishErrorDirective, CreateSheetWallComponent],
+    imports: [
+        GcLfgChatComponent,
+        LfgChatLeadingDirective,
+        LfgChatNeedsSheetDirective,
+        LfgChatPublishErrorDirective,
+        CreateSheetWallComponent,
+        TeamCrestComponent,
+    ],
     providers: [LfgChatStore],
     templateUrl: "./lfg-chat.component.html",
     styleUrl: "./lfg-chat.component.scss",
@@ -68,6 +77,10 @@ export class LfgChatComponent implements OnInit, OnDestroy {
 
     protected isTeamRecruitment(): boolean {
         return this.kind() === LFG_KIND_TEAM;
+    }
+
+    protected asMessage(context: unknown): LfgMessage {
+        return context as LfgMessage;
     }
 
     protected onSend(body: string): void {

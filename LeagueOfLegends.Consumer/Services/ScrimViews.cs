@@ -131,6 +131,9 @@ public static class ScrimViews
                     Entitled = t.Entitled,
                     Discriminator = t.Discriminator,
                     Tag = t.Tag,
+                    Crest = t.CrestEmblem != null && t.CrestColor != null
+                        ? new TeamCrestDto { Emblem = t.CrestEmblem.Value, Color = t.CrestColor.Value }
+                        : null,
                     RegionCode = t.IdRegionNavigation != null ? t.IdRegionNavigation.Code : null,
                 },
             })

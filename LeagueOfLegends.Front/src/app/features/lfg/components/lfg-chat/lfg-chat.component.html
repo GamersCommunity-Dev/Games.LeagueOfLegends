@@ -24,6 +24,18 @@
     (reportDecision)="store.report($event.message.publicId, $event.reason)"
     (selectPoster)="store.selectPoster($event)"
 >
+    <ng-template gcLfgChatLeading let-message>
+        @if (asMessage(message.context).teamCrest; as crest) {
+            <lol-team-crest class="gc-lfg-chat__bubble-crest" [crest]="crest" [size]="32" />
+        } @else if (message.avatarUrl; as avatarUrl) {
+            <img class="gc-lfg-chat__bubble-avatar" [src]="avatarUrl" alt="" />
+        } @else {
+            <span class="gc-lfg-chat__bubble-avatar gc-lfg-chat__bubble-avatar--fallback" aria-hidden="true">
+                {{ message.initial }}
+            </span>
+        }
+    </ng-template>
+
     @if (store.publishError(); as code) {
         <p gcLfgChatPublishError class="gc-lfg-chat__muted" role="alert">
             @switch (code) {

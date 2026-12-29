@@ -1,0 +1,37 @@
+<div class="crest-picker">
+    <div class="crest-picker__emblems" role="group" [attr.aria-label]="emblemsLabel">
+        @for (emblem of emblems; track emblem) {
+            <button
+                class="crest-picker__choice"
+                type="button"
+                [attr.aria-label]="emblemLabel(emblem)"
+                [attr.aria-pressed]="crest()?.emblem === emblem"
+                (click)="pickEmblem(emblem)"
+            >
+                <lol-team-crest [crest]="{ emblem, color: 1 }" [size]="52" />
+            </button>
+        }
+    </div>
+
+    @if (crest(); as picked) {
+        <div class="crest-picker__colors">
+            <div class="crest-picker__row" role="group" [attr.aria-label]="colorsLabel">
+                <span class="crest-picker__title" i18n="@@lol.team.crest.colors">Colours</span>
+                @for (color of colors; track color) {
+                    <button
+                        class="crest-picker__choice"
+                        type="button"
+                        [attr.aria-label]="colorLabel(color)"
+                        [attr.aria-pressed]="picked.color === color"
+                        (click)="pickColor(color)"
+                    >
+                        <lol-team-crest [crest]="{ emblem: picked.emblem, color }" [size]="44" />
+                    </button>
+                }
+            </div>
+            <button nbButton ghost size="small" status="basic" type="button" (click)="crest.set(null)">
+                <span i18n="@@lol.team.crest.remove">Remove the crest</span>
+            </button>
+        </div>
+    }
+</div>

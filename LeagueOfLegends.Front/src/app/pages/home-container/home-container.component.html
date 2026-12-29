@@ -44,7 +44,12 @@
         </nb-card>
 
         <nb-card class="lol-hub__rail">
-            <nb-card-header i18n="@@lol.home.teams.label">Latest teams</nb-card-header>
+            <nb-card-header class="lol-hub__head">
+                <span i18n="@@lol.home.teams.label">Latest teams</span>
+                <a nbButton size="small" status="primary" [routerLink]="foundTeamLink">
+                    <span i18n="@@lol.team.directory.found">Found a team</span>
+                </a>
+            </nb-card-header>
             <nb-card-body>
                 @if (feedLoading()) {
                     <div class="lol-hub__row-skeletons" aria-hidden="true">

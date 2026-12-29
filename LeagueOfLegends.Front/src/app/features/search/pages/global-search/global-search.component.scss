@@ -1,11 +1,5 @@
 @use "@gamerscommunity-dev/gc-theme/search";
 
-.search__create {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-}
-
 .search-hit[data-tier="iron"] {
     --hit-accent: #9a9a9a;
 }

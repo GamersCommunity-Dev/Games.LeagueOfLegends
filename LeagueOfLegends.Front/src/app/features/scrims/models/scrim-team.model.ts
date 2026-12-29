@@ -1,5 +1,6 @@
 import { ScrimTeamDto } from "@features/scrims/dto/scrim-team.dto";
 import { gameTerm } from "@shared/pipes/game-term.pipe";
+import { TeamCrest } from "@shared/models/team-crest";
 import { ScrimPlayer } from "./scrim-player.model";
 
 export class ScrimTeam {
@@ -8,6 +9,7 @@ export class ScrimTeam {
         public entitled: string,
         public discriminator: string,
         public tag: string | null,
+        public crest: TeamCrest | null,
         public regionCode: string | null,
         public averageTier: string | null,
         public lineUp: ScrimPlayer[],
@@ -19,6 +21,7 @@ export class ScrimTeam {
             dto.entitled,
             dto.discriminator,
             dto.tag ?? null,
+            dto.crest ?? null,
             dto.regionCode ?? null,
             dto.averageTier ?? null,
             dto.lineUp.map((player) => ScrimPlayer.fromDto(player)),

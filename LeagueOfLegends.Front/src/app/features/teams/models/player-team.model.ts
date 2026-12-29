@@ -1,4 +1,5 @@
 import { PlayerTeamDto } from "@features/teams/dto/player-team.dto";
+import { TeamCrest } from "@shared/models/team-crest";
 
 export class PlayerTeam {
     public constructor(
@@ -6,6 +7,7 @@ export class PlayerTeam {
         public entitled: string,
         public discriminator: string,
         public tag: string | null,
+        public crest: TeamCrest | null,
         public regionCode: string | null,
         public rank: string,
         public laneCode: string | null,
@@ -20,6 +22,7 @@ export class PlayerTeam {
             dto.entitled,
             dto.discriminator,
             dto.tag ?? null,
+            dto.crest ?? null,
             dto.regionCode ?? null,
             dto.rank,
             dto.laneCode ?? null,

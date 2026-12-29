@@ -14,6 +14,11 @@ RUN --mount=type=secret,id=github_token,env=NODE_AUTH_TOKEN \
     npm install --package-lock-only --ignore-scripts \
     && npm ci
 
+# Riot artwork stays out of git (see .gitignore): download it here so the image serves public/lol-crests.
+# Its own layer, so a rebuild reuses it while the script is unchanged.
+COPY scripts ./scripts
+RUN npm run crests
+
 COPY . .
 RUN test -f "src/environments/environment.${APP_ENV}.ts" \
     && cp "src/environments/environment.${APP_ENV}.ts" src/environments/environment.ts \

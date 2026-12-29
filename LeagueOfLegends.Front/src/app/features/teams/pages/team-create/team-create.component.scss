@@ -1,0 +1,26 @@
+.team-create-page {
+    max-width: 62rem;
+    margin: 0 auto;
+}
+
+.team-create-page__title {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.team-create-page__subtitle {
+    margin: 0.25rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.team-create-page__step {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+}
+
+.team-create-page__step p {
+    margin: 0;
+}

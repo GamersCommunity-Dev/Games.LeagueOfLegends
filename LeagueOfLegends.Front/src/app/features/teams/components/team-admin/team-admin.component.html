@@ -36,6 +36,11 @@
             </div>
 
             <div class="team-admin__field">
+                <span class="team-admin__label" i18n="@@lol.team.crest.title">Crest</span>
+                <lol-team-crest-picker [(crest)]="crest" />
+            </div>
+
+            <div class="team-admin__field">
                 <label for="team-admin-sentence" i18n="@@lol.team.form.sentence">Catchphrase</label>
                 <gc-rich-editor
                     id="team-admin-sentence"
@@ -76,7 +81,10 @@
             }
 
             <footer class="team-admin__actions">
-                <button nbButton status="primary" type="submit" [disabled]="saving()">
+                <button nbButton ghost status="basic" type="button" (click)="cancel.emit()">
+                    <span i18n="@@lol.team.form.cancel">Cancel</span>
+                </button>
+                <button nbButton status="primary" type="submit" [disabled]="saving() || !changes()">
                     <span i18n="@@lol.team.admin.save">Save</span>
                 </button>
             </footer>

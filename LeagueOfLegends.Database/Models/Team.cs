@@ -18,6 +18,12 @@ public class Team : IKeyTable
 
     public string? Tag { get; set; }
 
+    /// <summary>Clash logo the team wears, null without a crest.</summary>
+    public int? CrestEmblem { get; set; }
+
+    /// <summary>Colouring of that logo.</summary>
+    public int? CrestColor { get; set; }
+
     public string? Sentence { get; set; }
 
     public string? LayoutJson { get; set; }

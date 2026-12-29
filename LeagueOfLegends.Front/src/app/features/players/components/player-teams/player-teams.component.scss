@@ -81,3 +81,23 @@
     font-size: 0.9rem;
     opacity: 0.65;
 }
+
+.player-teams__found {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px dashed color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 0.75rem;
+    color: inherit;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.player-teams__found:hover,
+.player-teams__found:focus-visible {
+    border-color: var(--game-accent, #c8aa6e);
+    color: var(--game-accent, #c8aa6e);
+}

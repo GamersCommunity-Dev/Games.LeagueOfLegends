@@ -1,3 +1,4 @@
+import { CREST_EMBLEMS, TeamCrest } from "@shared/models/team-crest";
 import { pickRosterChampions } from "@features/players/models/player.model";
 import { TeamApplicationDto } from "@features/teams/dto/team-application.dto";
 import { TeamSummaryDto } from "@features/teams/dto/team-summary.dto";
@@ -99,12 +100,19 @@ function toSummary(team: TeamSheetDto): TeamSummaryDto {
         entitled: team.entitled,
         discriminator: team.discriminator,
         tag: team.tag,
+        crest: team.crest,
         sentence: team.sentence,
         regionCode: team.regionCode,
         creationDate: team.creationDate,
         memberCount: team.memberCount,
         playerSlotCount: team.playerSlotCount,
     };
+}
+
+/** Two teams out of three wear a crest, always the same one. */
+function mockCrest(name: string): TeamCrest | null {
+    const seed = [...name].reduce((sum, letter) => sum * 31 + letter.charCodeAt(0), 7) % 9973;
+    return seed % 3 === 0 ? null : { emblem: CREST_EMBLEMS[seed % 47]!, color: (seed % 5) + 1 };
 }
 
 function buildTeam(opts: {
@@ -126,6 +134,7 @@ function buildTeam(opts: {
         entitled: opts.entitled,
         discriminator: opts.discriminator,
         tag: opts.tag,
+        crest: mockCrest(opts.entitled),
         sentence: opts.sentence,
         layoutJson: null,
         regionCode: opts.regionCode,

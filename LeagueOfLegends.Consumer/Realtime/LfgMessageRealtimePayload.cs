@@ -1,3 +1,5 @@
+using LeagueOfLegends.Consumer.Models;
+
 namespace LeagueOfLegends.Consumer.Realtime;
 
 public sealed class LfgMessageRealtimePayload
@@ -16,6 +18,7 @@ public sealed class LfgMessageRealtimePayload
     public string? TeamName { get; init; }
     public string? TeamDiscriminator { get; init; }
     public string? TeamTag { get; init; }
+    public TeamCrestDto? TeamCrest { get; init; }
     public DateTime CreationDate { get; init; }
     public DateTime ExpiresAt { get; init; }
 }

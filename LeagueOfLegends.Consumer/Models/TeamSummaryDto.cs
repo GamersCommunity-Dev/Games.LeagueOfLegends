@@ -6,6 +6,7 @@ public sealed class TeamSummaryDto
     public string Entitled { get; init; } = "";
     public string Discriminator { get; init; } = "";
     public string? Tag { get; init; }
+    public TeamCrestDto? Crest { get; init; }
     public string? Sentence { get; init; }
     public string? RegionCode { get; init; }
     public DateTime CreationDate { get; init; }

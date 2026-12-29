@@ -27,12 +27,13 @@ export class LfgChatStore extends GcLfgChatStore<LfgMessage, CreateLfgMessageReq
         return { body, ...(teamPublicId ? { teamPublicId } : {}) };
     }
 
-    protected present(ad: LfgMessage): Pick<LfgChatMessage, "avatarUrl" | "senderLink" | "metaParts"> {
+    protected present(ad: LfgMessage): Pick<LfgChatMessage, "avatarUrl" | "senderLink" | "metaParts" | "context"> {
         const terms = [ad.regionCode, ad.laneCode].filter((code) => !!code).map((code) => gameTerm(code));
         return {
             avatarUrl: this.avatarOf(ad),
             senderLink: this.linkOf(ad),
             metaParts: terms.length ? terms : undefined,
+            context: ad,
         };
     }
 

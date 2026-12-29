@@ -90,6 +90,9 @@ public class HomeFeedService(LeagueOfLegendsDbContext context) : IBusService
                 Entitled = t.Entitled,
                 Discriminator = t.Discriminator,
                 Tag = t.Tag,
+                Crest = t.CrestEmblem != null && t.CrestColor != null
+                    ? new TeamCrestDto { Emblem = t.CrestEmblem.Value, Color = t.CrestColor.Value }
+                    : null,
                 Sentence = t.Sentence,
                 RegionCode = t.IdRegionNavigation != null ? t.IdRegionNavigation.Code : null,
                 CreationDate = t.CreationDate,

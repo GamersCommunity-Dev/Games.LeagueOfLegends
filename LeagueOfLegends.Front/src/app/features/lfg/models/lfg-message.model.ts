@@ -1,5 +1,6 @@
 import { LfgAd } from "@gamerscommunity-dev/gc-widgets";
 import { LfgMessageDto } from "@features/lfg/dto/lfg-message.dto";
+import { TeamCrest } from "@shared/models/team-crest";
 
 export type LfgKind = "player" | "team";
 
@@ -13,6 +14,7 @@ export class LfgMessage extends LfgAd {
     public readonly teamName: string | null;
     public readonly teamDiscriminator: string | null;
     public readonly teamTag: string | null;
+    public readonly teamCrest: TeamCrest | null;
 
     private constructor(dto: LfgMessageDto) {
         super(dto);
@@ -22,6 +24,7 @@ export class LfgMessage extends LfgAd {
         this.teamName = dto.teamName ?? null;
         this.teamDiscriminator = dto.teamDiscriminator ?? null;
         this.teamTag = dto.teamTag ?? null;
+        this.teamCrest = dto.teamCrest ?? null;
     }
 
     public static fromDto(dto: LfgMessageDto): LfgMessage {

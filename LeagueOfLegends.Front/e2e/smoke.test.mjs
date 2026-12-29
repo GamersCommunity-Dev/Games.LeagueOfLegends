@@ -115,6 +115,29 @@ test("A player rewrites a presentation and opens the layout editor", async (t) =
     assert.deepEqual(page.errors, []);
 });
 
+test("A player founds a team from the home page, then saves its settings", async (t) => {
+    const page = await open(t, "en-US/league-of-legends");
+
+    await page.getByRole("link", { name: "Found a team" }).click();
+    await page.getByLabel("Team name").fill("Reborn Five");
+    await page.getByRole("button", { name: "Logo 14", exact: true }).click();
+    await page.getByRole("button", { name: "Colours 2", exact: true }).click();
+    await page.getByRole("button", { name: "Found the team" }).click();
+    await page.getByRole("heading", { name: /^Reborn Five#/ }).waitFor();
+    await page.getByText("Your team is founded").waitFor();
+
+    await page.locator("lol-team-hero").getByRole("button", { name: "Edit" }).click();
+    const settings = page.locator("lol-team-admin");
+    const save = settings.getByRole("button", { name: "Save" });
+    assert.equal(await save.isDisabled(), true);
+    await settings.getByLabel("Short tag").fill("RB5");
+    await save.click();
+    await page.getByText("Changes saved").waitFor();
+    await settings.waitFor({ state: "detached" });
+    await page.locator("lol-team-hero").getByText("RB5").waitFor();
+    assert.deepEqual(page.errors, []);
+});
+
 /** Opens the menu of a chat message and picks an entry; the menu lives outside the message. */
 async function pickInMenu(page, message, entry) {
     await message.getByRole("button", { name: /^Actions/ }).click();

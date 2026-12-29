@@ -127,9 +127,10 @@ public class TeamLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(con
     {
         var (captain, captainId) = await LoadPlayerAsync();
         var (recruit, recruitId) = await LoadPlayerAsync();
-        var created = await Consumer.SendAsync("Teams", "Create", new { entitled = "Fellowship", tag = "fel" }, captain);
+        var created = await Consumer.SendAsync("Teams", "Create", new { entitled = "Fellowship", tag = "fel", crest = new { emblem = 14, color = 2 } }, captain);
         var team = Id(created);
         Assert.Equal("captain", created.GetProperty("viewerRank").GetString());
+        Assert.Equal((14, 2), Crest(created));
         Assert.Equal([team], Ids(await Consumer.SendAsync("Teams", "ListPostable", caller: captain)));
 
         // Application, then roster.
@@ -143,7 +144,9 @@ public class TeamLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(con
         var member = Assert.Single(sheet.GetProperty("members").EnumerateArray(), m => m.GetProperty("playerPublicId").GetGuid() == recruitId);
         Assert.Equal("main", member.GetProperty("rosterKind").GetString());
         Assert.Equal("mid", member.GetProperty("laneCode").GetString());
-        Assert.Equal([team], Ids(await Consumer.SendAsync("Teams", "ListByPlayer", new { playerPublicId = recruitId })));
+        var joined = await Consumer.SendAsync("Teams", "ListByPlayer", new { playerPublicId = recruitId });
+        Assert.Equal([team], Ids(joined));
+        Assert.Equal((14, 2), Crest(joined[0]));
 
         var found = await Consumer.SendAsync("Teams", "Search", new
         {
@@ -155,6 +158,7 @@ public class TeamLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(con
             beforePublicId = Guid.NewGuid(),
         });
         Assert.Equal([team], Ids(found.GetProperty("items")));
+        Assert.Equal((14, 2), Crest(found.GetProperty("items")[0]));
 
         // Wall: a player's post waits for the captain.
         var post = Id(await Consumer.SendAsync("GamePosts", "Create", new { teamPublicId = team, body = "<p>gg</p>" }, recruit));
@@ -182,7 +186,9 @@ public class TeamLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(con
         await Consumer.SendAsync("TeamLinks", "Delete", null, captain, first);
 
         // Recruitment ad, published to the realtime queue.
-        var ad = Id(await Consumer.SendAsync("LfgAds", "Create", new { body = "Need a jungler", teamPublicId = team, idLane = JungleLane }, captain));
+        var posted = await Consumer.SendAsync("LfgAds", "Create", new { body = "Need a jungler", teamPublicId = team, idLane = JungleLane }, captain);
+        var ad = Id(posted);
+        Assert.Equal((14, 2), Crest(posted, "teamCrest"));
         Assert.Contains(ad, Ids(await Consumer.SendAsync("LfgAds", "ListRecent", new { kind = "team" })));
         Assert.Contains(ad, Ids(await Consumer.SendAsync("LfgAds", "ListBefore", new { kind = "team", beforeCreationDate = DateTime.UtcNow.AddMinutes(1), beforePublicId = Guid.NewGuid() })));
         Assert.Equal([ad], Ids((await Consumer.SendAsync("LfgAds", "Search", new { kind = "team", query = "jungler", idLane = JungleLane })).GetProperty("items")));
@@ -198,7 +204,13 @@ public class TeamLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(con
         Assert.Empty(Ids((await Consumer.SendAsync("LfgAds", "Search", new { kind = "team", query = "jungler" })).GetProperty("items")));
 
         // Handover, departure, end.
-        await Consumer.SendAsync("Teams", "Update", new { sentence = "Hello", tag = "FEL" }, captain, team);
+        var updated = await Consumer.SendAsync("Teams", "Update", new { sentence = "Hello", tag = "FEL" }, captain, team);
+        Assert.Equal((14, 2), Crest(updated));
+        var refusedCrest = await Assert.ThrowsAsync<RpcException>(
+            () => Consumer.SendAsync("Teams", "Update", new { crest = new { emblem = 49, color = 1 } }, captain, team));
+        Assert.Equal("VALIDATION", refusedCrest.Code);
+        updated = await Consumer.SendAsync("Teams", "Update", new { crest = (object?)null }, captain, team);
+        Assert.False(updated.TryGetProperty("crest", out var removed) && removed.ValueKind != JsonValueKind.Null);
         await Consumer.SendAsync("Teams", "TransferCaptaincy", new { teamPublicId = team, playerPublicId = recruitId }, captain);
         await Consumer.SendAsync("Teams", "SetRank", new { teamPublicId = team, playerPublicId = captainId, rank = "coach" }, recruit);
         await Consumer.SendAsync("Teams", "Leave", new { teamPublicId = team, playerPublicId = captainId }, captain);
@@ -244,6 +256,12 @@ public class TeamLifecycleTests(ConsumerFixture consumer) : ConsumerScenario(con
         await scope.ServiceProvider.GetRequiredService<LeagueOfLegendsDbContext>().Players
             .Where(p => p.IdKeycloak == caller)
             .ExecuteUpdateAsync(set => set.SetProperty(p => p.PlatformUserPublicId, platformUser));
+    }
+
+    private static (int Emblem, int Color) Crest(JsonElement team, string property = "crest")
+    {
+        var crest = team.GetProperty(property);
+        return (crest.GetProperty("emblem").GetInt32(), crest.GetProperty("color").GetInt32());
     }
 
     private static Guid PlatformUser(JsonElement sheet) => sheet.GetProperty("platformUserPublicId").GetGuid();

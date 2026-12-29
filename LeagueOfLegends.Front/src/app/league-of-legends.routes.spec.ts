@@ -22,6 +22,12 @@ describe("leagueOfLegendsRoutes", () => {
         expect(child("teams/:publicId")?.loadComponent).toBeTruthy();
     });
 
+    it("matches the founding page before the team sheets", () => {
+        const paths = children.map((entry) => entry.path);
+        expect(child("teams/new")?.loadComponent).toBeTruthy();
+        expect(paths.indexOf("teams/new")).toBeLessThan(paths.indexOf("teams/:publicId"));
+    });
+
     it("opens the scrims and their sheet", () => {
         expect(child("scrims")?.loadComponent).toBeTruthy();
         expect(child("scrims/:publicId")?.loadComponent).toBeTruthy();

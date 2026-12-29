@@ -36,6 +36,8 @@ Gouvernance d’équipe MOBA, mur modéré par le staff, LFG live sur l’accuei
 - [x] Acceptation joueur sans plafond de roster
 - [x] Acceptation staff refusée si le poste est pris
 - [x] Front : annuaire `/league-of-legends/teams`, fiche
+- [x] Front : page de fondation `/league-of-legends/teams/new`, ouverte depuis l’accueil, la recherche et la fiche joueur ; les réglages se referment après l’enregistrement
+- [x] Blason facultatif (`Team.CrestEmblem` + `CrestColor`) : un logo Clash parmi 85, en 5 couleurs, choisi à la fondation ou dans les réglages. Affiché sur la fiche, l’accueil, la recherche, la fiche joueur, le LFG, les scrims et le canal Whispers. Les logos MSI et Worlds (marques Riot) sont exclus. Images téléchargées par `npm run crests`, hors git
 - [x] Whispers : canal team créé à la création, roster synchronisé
 
 ## C2 — Mur d’équipe modéré
