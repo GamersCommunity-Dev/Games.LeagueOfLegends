@@ -76,7 +76,10 @@
             }
 
             <footer class="team-admin__actions">
-                <button nbButton status="primary" type="submit" [disabled]="saving()">
+                <button nbButton ghost status="basic" type="button" (click)="cancel.emit()">
+                    <span i18n="@@lol.team.form.cancel">Cancel</span>
+                </button>
+                <button nbButton status="primary" type="submit" [disabled]="saving() || !changes()">
                     <span i18n="@@lol.team.admin.save">Save</span>
                 </button>
             </footer>

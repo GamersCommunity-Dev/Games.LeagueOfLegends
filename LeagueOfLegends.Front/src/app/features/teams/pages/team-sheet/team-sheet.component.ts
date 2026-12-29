@@ -28,7 +28,7 @@ import {
     TEAM_WORKSPACE_ROW_HEIGHT,
 } from "@features/teams/workspace/widget-catalog";
 import { LolTeamWidgetTemplateHostComponent } from "@features/teams/workspace/widget-template-host.component";
-import { NbCardModule } from "@nebular/theme";
+import { NbCardModule, NbToastrService } from "@nebular/theme";
 import { ResourceUtils } from "@shared/utils/resource.utils";
 import { firstValueFrom } from "rxjs";
 
@@ -87,6 +87,7 @@ export class TeamSheetComponent implements OnInit {
 
     private readonly players = inject(PlayersService);
     private readonly router = inject(Router);
+    private readonly toastr = inject(NbToastrService);
 
     public constructor() {
         effect(() => {
@@ -110,6 +111,17 @@ export class TeamSheetComponent implements OnInit {
             this.editing.set(false);
         } else {
             this.saveFailed.set(true);
+        }
+    }
+
+    /** The panel only stays open on a refusal, which it explains next to its fields. */
+    protected async onSaveSettings(request: TeamUpdateRequestDto): Promise<void> {
+        if (await this.store.updateProfile(request)) {
+            this.settingsOpen.set(false);
+            this.toastr.success(
+                $localize`:@@lol.team.admin.savedHint:The team page is up to date.`,
+                $localize`:@@lol.team.admin.saved:Changes saved`,
+            );
         }
     }
 

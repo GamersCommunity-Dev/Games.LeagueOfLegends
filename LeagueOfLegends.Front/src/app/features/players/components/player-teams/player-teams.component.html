@@ -42,4 +42,11 @@
             <li class="player-teams__empty" i18n="@@lol.player.teams.empty">This player is not on a team yet.</li>
         }
     </ul>
+
+    @if (own()) {
+        <a class="player-teams__found" [routerLink]="foundTeamLink">
+            <nb-icon icon="plus-circle-outline" />
+            <span i18n="@@lol.team.directory.found">Found a team</span>
+        </a>
+    }
 }

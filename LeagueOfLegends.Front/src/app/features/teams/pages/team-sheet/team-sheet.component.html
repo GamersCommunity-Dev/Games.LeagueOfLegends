@@ -14,7 +14,8 @@
                 [sheet]="team"
                 [saving]="store.saving()"
                 [errorCode]="store.errorCode()"
-                (save)="onSave($event)"
+                (save)="onSaveSettings($event)"
+                (cancel)="settingsOpen.set(false)"
                 (disband)="onDisband($event)"
             />
         }

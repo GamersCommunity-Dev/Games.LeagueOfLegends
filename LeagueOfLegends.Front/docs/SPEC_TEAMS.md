@@ -36,6 +36,7 @@ Gouvernance d’équipe MOBA, mur modéré par le staff, LFG live sur l’accuei
 - [x] Acceptation joueur sans plafond de roster
 - [x] Acceptation staff refusée si le poste est pris
 - [x] Front : annuaire `/league-of-legends/teams`, fiche
+- [x] Front : page de fondation `/league-of-legends/teams/new`, ouverte depuis l’accueil, la recherche et la fiche joueur ; les réglages se referment après l’enregistrement
 - [x] Whispers : canal team créé à la création, roster synchronisé
 
 ## C2 — Mur d’équipe modéré

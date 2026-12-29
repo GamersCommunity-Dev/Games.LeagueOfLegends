@@ -103,6 +103,14 @@ export const leagueOfLegendsRoutes: Routes = [
                 redirectTo: redirectToSearch("teams"),
             },
             {
+                path: "teams/new",
+                data: { breadcrumb: $localize`:@@lol.breadcrumb.teamCreate:Found a team` },
+                loadComponent: () =>
+                    import("./features/teams/pages/team-create/team-create.component").then(
+                        (m) => m.TeamCreateComponent,
+                    ),
+            },
+            {
                 path: "teams/:publicId",
                 data: { breadcrumb: $localize`:@@lol.breadcrumb.team:Team` },
                 loadComponent: () =>

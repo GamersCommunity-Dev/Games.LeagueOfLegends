@@ -18,6 +18,7 @@ export class TeamAdminComponent {
     public readonly errorCode = input<string | null>(null);
 
     public readonly save = output<TeamUpdateRequestDto>();
+    public readonly cancel = output<void>();
     public readonly disband = output<string>();
 
     protected readonly entitled = signal("");
@@ -35,21 +36,8 @@ export class TeamAdminComponent {
         () => !this.saving() && this.confirmation().trim() === this.sheet().handleLabel(),
     );
 
-    public constructor() {
-        effect(() => {
-            const sheet = this.sheet();
-            untracked(() => {
-                this.entitled.set(sheet.entitled);
-                this.tag.set(sheet.tag ?? "");
-                this.sentence.set(sheet.sentence ?? "");
-            });
-        });
-    }
-
-    /**
-     * Only the touched fields are sent: an absent field keeps its value.
-     */
-    protected submit(): void {
+    /** Only the touched fields are sent: an absent field keeps its value. Null when nothing was touched. */
+    protected readonly changes = computed<TeamUpdateRequestDto | null>(() => {
         const sheet = this.sheet();
         const request: TeamUpdateRequestDto = {};
 
@@ -69,7 +57,23 @@ export class TeamAdminComponent {
             request.sentence = sentence;
         }
 
-        if (Object.keys(request).length > 0) {
+        return Object.keys(request).length > 0 ? request : null;
+    });
+
+    public constructor() {
+        effect(() => {
+            const sheet = this.sheet();
+            untracked(() => {
+                this.entitled.set(sheet.entitled);
+                this.tag.set(sheet.tag ?? "");
+                this.sentence.set(sheet.sentence ?? "");
+            });
+        });
+    }
+
+    protected submit(): void {
+        const request = this.changes();
+        if (request) {
             this.save.emit(request);
         }
     }

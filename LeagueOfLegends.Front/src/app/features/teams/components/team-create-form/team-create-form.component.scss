@@ -1,28 +1,86 @@
 .team-create {
-    display: grid;
-    gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
 }
 
-.team-create__grid {
+.team-create__fields {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 1rem;
+    gap: 1.5rem;
+    flex: 1 1 22rem;
+    min-width: 0;
+}
+
+.team-create__side {
+    display: grid;
+    gap: 0.9rem;
+    flex: 1 1 15rem;
+    max-width: 20rem;
 }
 
 .team-create__field {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.5rem;
+    min-width: 0;
 }
 
-.team-create__field label {
-    font-size: 0.8rem;
-    opacity: 0.8;
+.team-create__field > label {
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.team-create__optional {
+    font-weight: 400;
+    opacity: 0.6;
+}
+
+.team-create__tagInput {
+    max-width: 10rem;
 }
 
 .team-create__hint {
-    font-size: 0.72rem;
-    opacity: 0.6;
+    margin: 0;
+    font-size: 0.78rem;
+    opacity: 0.7;
+}
+
+.team-create__preview {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    padding: 1.25rem 1rem;
+    border-radius: 0.75rem;
+    background: rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.team-create__previewTag {
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--game-accent, #c8aa6e) 40%, transparent);
+    color: var(--game-accent, #c8aa6e);
+    font-family: var(--gc-font-display, inherit);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.team-create__previewName {
+    margin: 0.5rem 0 0;
+    max-width: 100%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.team-create__previewMeta {
+    margin: 0;
+    font-size: 0.8rem;
+    opacity: 0.7;
 }
 
 .team-create__error {
@@ -31,8 +89,8 @@
     color: var(--color-danger-default, #ff3d71);
 }
 
-.team-create__actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
+@media (max-width: 40rem) {
+    .team-create__side {
+        max-width: none;
+    }
 }

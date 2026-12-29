@@ -1,0 +1,32 @@
+<section class="team-create-page gc-enter">
+    <nb-card>
+        <nb-card-header>
+            <h1 class="team-create-page__title gc-display" i18n="@@lol.team.create.title">Found a team</h1>
+            <p class="team-create-page__subtitle" i18n="@@lol.team.create.subtitle">
+                Name your team, and it is ready to welcome its first players.
+            </p>
+        </nb-card-header>
+
+        <nb-card-body>
+            @if (loading()) {
+                <gc-skeleton-text [lines]="6" />
+            } @else if (!membership.isAuthenticated()) {
+                <div class="team-create-page__step">
+                    <p i18n="@@lol.team.create.login">You need an account to found a team.</p>
+                    <a href="/users/login" nbButton status="primary">
+                        <span i18n="@@lol.team.directory.loginToFound">Log in to found a team</span>
+                    </a>
+                </div>
+            } @else if (membership.needsSheet()) {
+                <lol-create-sheet-wall [message]="sheetWallMessage" />
+            } @else {
+                <lol-team-create-form
+                    [regionCode]="regionCode()"
+                    [saving]="saving()"
+                    [errorCode]="errorCode()"
+                    (create)="onCreate($event)"
+                />
+            }
+        </nb-card-body>
+    </nb-card>
+</section>

@@ -40,6 +40,7 @@ export class HomeContainerComponent {
     public readonly store = inject(HomeFeedStore);
     public readonly membership = inject(GameMembershipStore);
 
+    public readonly foundTeamLink = `${LOL_GAME_URL}/teams/new`;
     public readonly scrimsLink = `${LOL_GAME_URL}/scrims`;
     public readonly noScrims = $localize`:@@lol.home.scrims.empty:No team is looking for an opponent at the moment.`;
 

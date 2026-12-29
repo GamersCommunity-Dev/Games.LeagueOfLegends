@@ -7,6 +7,8 @@
                 "disbandText": " Applications, ads and the roster are deleted for good. ",
                 "disbandTitle": "Disband the team",
                 "save": "Save",
+                "saved": "Changes saved",
+                "savedHint": "The team page is up to date.",
                 "title": "Team settings"
             },
             "applications": {
@@ -38,6 +40,13 @@
                 "title": "Apply to this team",
                 "withdraw": "Withdraw"
             },
+            "create": {
+                "done": "Your team is founded",
+                "doneHint": "Players can now apply to join it.",
+                "login": "You need an account to found a team.",
+                "subtitle": " Name your team, and it is ready to welcome its first players. ",
+                "title": "Found a team"
+            },
             "directory": {
                 "found": "Found a team",
                 "loginToFound": "Log in to found a team",
@@ -55,13 +64,16 @@
             },
             "form": {
                 "cancel": "Cancel",
+                "captainHint": " You become its captain. The team takes the region of your profile. ",
                 "name": "Team name",
                 "nameHint": " A number is appended to the name to keep the handle unique, like T1#1274. ",
+                "nameLength": "Between 3 and 50 characters.",
+                "optional": "(optional)",
                 "sentence": "Catchphrase",
                 "sentencePlaceholder": "Team catchphrase…",
                 "submit": "Found the team",
                 "tag": "Short tag",
-                "tagHint": " Optional, 2 to 5 letters or digits. The team region is taken from your profile. "
+                "tagHint": " 2 to 5 letters or digits, shown next to the team name. "
             },
             "hero": {
                 "close": "Close",

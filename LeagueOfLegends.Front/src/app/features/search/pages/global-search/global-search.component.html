@@ -9,19 +9,10 @@
             </div>
 
             @if (scope() === "teams") {
-                @if (membership.loading()) {
-                    <gc-skeleton width="9rem" height="2.5rem" radius="0.25rem" />
-                } @else if (!membership.isAuthenticated()) {
-                    <a href="/users/login" nbButton status="primary">
-                        <span i18n="@@lol.team.directory.loginToFound">Log in to found a team</span>
-                    </a>
-                } @else if (membership.needsSheet()) {
-                    <lol-create-sheet-wall variant="inline" [message]="sheetWallMessage" />
-                } @else if (!formOpen()) {
-                    <button nbButton status="primary" type="button" (click)="formOpen.set(true)">
-                        <span i18n="@@lol.team.directory.found">Found a team</span>
-                    </button>
-                }
+                <a nbButton status="primary" [routerLink]="foundTeamLink">
+                    <nb-icon icon="plus-outline" />
+                    <span i18n="@@lol.team.directory.found">Found a team</span>
+                </a>
             }
         </nb-card-header>
 
@@ -374,17 +365,6 @@
                     </div>
                 }
             </div>
-
-            @if (scope() === "teams" && formOpen()) {
-                <div class="search__create">
-                    <lol-team-create-form
-                        [saving]="creating()"
-                        [errorCode]="createErrorCode()"
-                        (create)="onCreate($event)"
-                        (cancel)="closeForm()"
-                    />
-                </div>
-            }
 
             @if (scope() === "teams" && pendingApplications().length > 0) {
                 <aside class="search__applications">

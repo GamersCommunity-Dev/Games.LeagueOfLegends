@@ -5,7 +5,8 @@
             "scrim": "Scrim",
             "scrims": "Scrims",
             "search": "Search",
-            "team": "Team"
+            "team": "Team",
+            "teamCreate": "Found a team"
         }
     }
 }

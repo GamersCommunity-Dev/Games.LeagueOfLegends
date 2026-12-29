@@ -7,10 +7,7 @@ import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
 import { LOL_GAME_URL } from "@core/constants/game.constants";
 import { GameMembershipStore } from "@core/stores/game-membership.store";
 import { TeamApplication } from "@features/teams/models/team-application.model";
-import { TeamCreateFormComponent } from "@features/teams/components/team-create-form/team-create-form.component";
-import { TeamCreateRequestDto } from "@features/teams/dto/team-create-request.dto";
 import { TeamApplicationsService } from "@features/teams/services/team-applications.service";
-import { TeamsService } from "@features/teams/services/teams.service";
 import { CatalogItem } from "@features/players/models/player.model";
 import { PlayersService } from "@features/players/services/players.service";
 import { SearchHit } from "@features/search/models/search-hit.model";
@@ -24,7 +21,6 @@ import {
     NbInputModule,
     NbSelectModule,
 } from "@nebular/theme";
-import { CreateSheetWallComponent } from "@shared/components/create-sheet-wall/create-sheet-wall.component";
 import { LaneIconComponent } from "@shared/components/lane-icon/lane-icon.component";
 import { RankEmblemComponent } from "@shared/components/rank-emblem/rank-emblem.component";
 import { GameTermPipe } from "@shared/pipes/game-term.pipe";
@@ -75,8 +71,6 @@ function readTier(value: string | null): string | null {
         LaneIconComponent,
         RankEmblemComponent,
         SkeletonComponent,
-        CreateSheetWallComponent,
-        TeamCreateFormComponent,
     ],
     providers: [GlobalSearchStore],
     templateUrl: "./global-search.component.html",
@@ -89,15 +83,12 @@ export class GlobalSearchComponent {
     protected readonly searchPlaceholder = $localize`:@@lol.search.placeholder:Name, or Name#1234`;
     protected readonly minMembersPlaceholder = $localize`:@@lol.search.minMembers:Min. members`;
     protected readonly tabsLabel = $localize`:@@lol.search.tabsLabel:Result type`;
-    protected readonly sheetWallMessage = $localize`:@@lol.team.directory.sheetWall:Create your player profile to found a team or apply to one.`;
+    protected readonly foundTeamLink = `${LOL_GAME_URL}/teams/new`;
     protected readonly resultPlaceholders = [0, 1, 2];
 
     /** Bound to the in-page field, which only commits to the URL on submit. */
     protected readonly term = signal("");
     protected readonly moreOpen = signal(false);
-    protected readonly creating = signal(false);
-    protected readonly createErrorCode = signal<string | null>(null);
-    protected readonly formOpen = signal(false);
 
     protected readonly options = resource({
         loader: () => firstValueFrom(this.players.options()),
@@ -163,7 +154,6 @@ export class GlobalSearchComponent {
     private readonly moreDismissed = signal(false);
     private readonly players = inject(PlayersService);
     private readonly applications = inject(TeamApplicationsService);
-    private readonly teams = inject(TeamsService);
     private readonly route = inject(ActivatedRoute);
     private readonly router = inject(Router);
     private readonly queryParams = toSignal(this.route.queryParamMap);
@@ -226,9 +216,6 @@ export class GlobalSearchComponent {
     }
 
     protected setScope(scope: SearchScope): void {
-        if (scope !== "teams") {
-            this.formOpen.set(false);
-        }
         this.patchCriteria({ type: scope === "all" ? null : scope });
     }
 
@@ -290,24 +277,6 @@ export class GlobalSearchComponent {
             open: null,
             lft: null,
         });
-    }
-
-    protected closeForm(): void {
-        this.formOpen.set(false);
-    }
-
-    protected async onCreate(request: TeamCreateRequestDto): Promise<void> {
-        this.creating.set(true);
-        this.createErrorCode.set(null);
-        try {
-            const sheet = await firstValueFrom(this.teams.create(request));
-            this.formOpen.set(false);
-            await this.router.navigate([`${LOL_GAME_URL}/teams`, sheet.publicId]);
-        } catch (err: unknown) {
-            this.createErrorCode.set((err as { error?: { Code?: string } })?.error?.Code ?? "UNKNOWN");
-        } finally {
-            this.creating.set(false);
-        }
     }
 
     protected teamLink(publicId: string): string[] {

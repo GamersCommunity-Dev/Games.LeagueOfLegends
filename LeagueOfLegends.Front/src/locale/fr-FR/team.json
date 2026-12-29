@@ -7,6 +7,8 @@
                 "disbandText": " Les candidatures, annonces et le roster sont supprimés définitivement. ",
                 "disbandTitle": "Dissoudre l'équipe",
                 "save": "Enregistrer",
+                "saved": "Modifications enregistrées",
+                "savedHint": "La page de l'équipe est à jour.",
                 "title": "Paramètres de l'équipe"
             },
             "applications": {
@@ -38,6 +40,13 @@
                 "title": "Postuler dans cette équipe",
                 "withdraw": "Retirer"
             },
+            "create": {
+                "done": "Votre équipe est fondée",
+                "doneHint": "Les joueurs peuvent maintenant y candidater.",
+                "login": "Il faut un compte pour fonder une équipe.",
+                "subtitle": "Nommez votre équipe, et elle est prête à accueillir ses premiers joueurs.",
+                "title": "Fonder une équipe"
+            },
             "directory": {
                 "found": "Fonder une équipe",
                 "loginToFound": "Connectez-vous pour fonder une équipe",
@@ -55,13 +64,16 @@
             },
             "form": {
                 "cancel": "Annuler",
+                "captainHint": "Vous en devenez le capitaine. L'équipe reprend la région de votre fiche.",
                 "name": "Nom de l'équipe",
                 "nameHint": " Un numéro est ajouté au nom pour garder un identifiant unique, comme T1#1274. ",
+                "nameLength": "Entre 3 et 50 caractères.",
+                "optional": "(facultatif)",
                 "sentence": "Phrase d'accroche",
                 "sentencePlaceholder": "Phrase d'accroche de l'équipe…",
                 "submit": "Fonder l'équipe",
                 "tag": "Tag court",
-                "tagHint": " Facultatif, 2 à 5 lettres ou chiffres. La région de l'équipe est reprise de votre profil. "
+                "tagHint": "2 à 5 lettres ou chiffres, affichés à côté du nom de l'équipe."
             },
             "hero": {
                 "close": "Fermer",
