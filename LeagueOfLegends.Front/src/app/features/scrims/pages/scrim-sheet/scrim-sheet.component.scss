@@ -2,6 +2,13 @@
     margin-bottom: 1rem;
 }
 
+.scrim-sheet__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
 .scrim-sheet__format {
     margin: 0 0 0.4rem;
     font-size: 0.9rem;

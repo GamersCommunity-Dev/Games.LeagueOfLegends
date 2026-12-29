@@ -1,0 +1,13 @@
+{
+    "lol": {
+        "card": {
+            "player": "Player sheet",
+            "players": {
+                "many": "{$count} players",
+                "one": "1 player"
+            },
+            "scrim": "Scrim",
+            "team": "Team"
+        }
+    }
+}

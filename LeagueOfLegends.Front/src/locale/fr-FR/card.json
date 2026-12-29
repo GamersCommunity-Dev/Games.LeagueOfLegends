@@ -1,0 +1,13 @@
+{
+    "lol": {
+        "card": {
+            "player": "Fiche de joueur",
+            "players": {
+                "many": "{$count} joueurs",
+                "one": "1 joueur"
+            },
+            "scrim": "Scrim",
+            "team": "Équipe"
+        }
+    }
+}

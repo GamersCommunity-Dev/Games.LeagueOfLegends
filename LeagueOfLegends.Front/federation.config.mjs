@@ -4,6 +4,8 @@ export default withNativeFederation({
     name: "leagueOfLegends",
     exposes: {
         "./Routes": "./src/app/league-of-legends.routes.ts",
+        // The pages of the game, as the shell shows them when a chat links to them.
+        "./LinkCards": "./src/app/link-cards.ts",
     },
     shared: {
         ...shareAll(

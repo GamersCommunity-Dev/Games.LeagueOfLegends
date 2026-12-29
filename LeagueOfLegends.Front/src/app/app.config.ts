@@ -7,7 +7,8 @@ import { PlayersService } from "@features/players/services/players.service";
 import { NbToastrModule } from "@nebular/theme";
 import { environment } from "../environments/environment";
 import { routes } from "./app.routes";
-import { providePlaygroundUi } from "@gamerscommunity-dev/gc-playground/ui";
+import { linkCards } from "./link-cards";
+import { providePlaygroundLinkCards, providePlaygroundUi } from "@gamerscommunity-dev/gc-playground/ui";
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -29,6 +30,7 @@ export const appConfig: ApplicationConfig = {
         // Required next to the kernel: GAME_PLAYER_SHEET_API is useExisting → PlayersService.
         PlayersService,
         providePlaygroundUi("cosmic"),
+        providePlaygroundLinkCards({ title: "League of Legends", url: LOL_GAME_URL, cards: linkCards }),
         // The Platform shell provides the toasts once federated.
         importProvidersFrom(NbToastrModule.forRoot()),
     ],
