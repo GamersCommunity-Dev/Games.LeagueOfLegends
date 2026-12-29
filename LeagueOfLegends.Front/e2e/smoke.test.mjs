@@ -134,7 +134,13 @@ test("A player founds a team from the home page, then saves its settings", async
     await save.click();
     await page.getByText("Changes saved").waitFor();
     await settings.waitFor({ state: "detached" });
-    await page.locator("lol-team-hero").getByText("RB5").waitFor();
+
+    // The crest stands for the team in the header, so the saved tag only shows in the settings.
+    const hero = page.locator("lol-team-hero");
+    await hero.locator("lol-team-crest").waitFor();
+    assert.equal(await hero.getByText("RB5").count(), 0);
+    await hero.getByRole("button", { name: "Edit" }).click();
+    assert.equal(await settings.getByLabel("Short tag").inputValue(), "RB5");
     assert.deepEqual(page.errors, []);
 });
 
